@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest>=8
+httpx>=0.27
+ruff
+nbformat
+nbconvert
+ipykernel
+onnx                        # tests build a stand-in Perch ONNX file

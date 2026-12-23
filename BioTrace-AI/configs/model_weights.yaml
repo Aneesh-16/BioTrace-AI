@@ -1,0 +1,128 @@
+# External pretrained weights. URLs come from the official repositories (verified December 2026).
+# `sha256: null` means the publisher gives no checksum: scripts/download_weights.py records the hash of the file
+# you acquired in pretrained_weights/weights.lock.json, and every later load is checked against that record.
+beats_iter3_plus_as2m:
+  kind: audio_encoder
+  file: BEATs_iter3_plus_AS2M.pt
+  repository: https://github.com/microsoft/unilm/tree/master/beats
+  acquisition: manual          # OneDrive share link; open in a browser
+  page: https://1drv.ms/u/s!AqeByhGUtINrgcpke6_lRSZEKD5j2Q?e=A3FpOf
+  instructions: 'In the official BEATs README table choose "BEATs_iter3+ (AS2M)", pre-trained model column.'
+  version: iter3+ AS2M (self-supervised, not fine-tuned)
+  code: intelligence/third_party/beats (vendored, MIT)
+  license: MIT repository license; the README states no separate weight license
+  redistribute: false
+  sha256: null
+  embedding_dim: 768
+  preprocessing: {sample_rate: 16000, window_seconds: 5.0, features: "128-bin Kaldi fbank, 25/10 ms"}
+dinov2_vits14:
+  kind: visual_encoder
+  file: dinov2_vits14_pretrain.pth
+  repository: https://github.com/facebookresearch/dinov2
+  acquisition: direct
+  url: https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth
+  version: ViT-S/14 LVD-142M
+  code: timm vit_small_patch14_dinov2
+  license: Apache-2.0
+  redistribute: true
+  sha256: null
+  embedding_dim: 384
+  preprocessing: {input_size: 224, normalisation: imagenet}
+dinov2_vitb14:
+  kind: visual_encoder
+  optional: true
+  file: dinov2_vitb14_pretrain.pth
+  repository: https://github.com/facebookresearch/dinov2
+  acquisition: direct
+  url: https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth
+  version: ViT-B/14 LVD-142M
+  code: timm vit_base_patch14_dinov2
+  license: Apache-2.0
+  redistribute: true
+  sha256: null
+  embedding_dim: 768
+  preprocessing: {input_size: 224, normalisation: imagenet}
+megadetector_v5a:
+  kind: detector
+  file: md_v5a.0.1.pt
+  repository: https://github.com/agentmorris/MegaDetector
+  acquisition: direct
+  url: https://github.com/agentmorris/MegaDetector/releases/download/v5.0/md_v5a.0.1.pt
+  version: v5a.0.1
+  code: pip package `megadetector`
+  license: MIT repository license; confirm weight terms in the MegaDetector documentation
+  redistribute: false
+  md5: 60f8e7ec1308554df258ed1f4040bc4f      # published in megadetector/detection/run_detector.py
+  sha256: null
+  embedding_dim: null
+  preprocessing: {image_size: 1280, categories: {1: animal, 2: person, 3: vehicle}}
+perch_v2:
+  kind: audio_encoder
+  optional: true
+  file: perch_v2                              # SavedModel directory
+  repository: https://github.com/google-research/perch-hoplite
+  acquisition: kaggle_model
+  page: https://www.kaggle.com/models/google/bird-vocalization-classifier
+  instructions: >-
+    On Kaggle use "Add Input > Models" and attach google/bird-vocalization-classifier, TensorFlow2, perch_v2
+    (GPU) or perch_v2_cpu. Elsewhere perch-hoplite downloads it through kagglehub.
+  version: perch_v2 (hoplite version 2), perch_v2_cpu (version 1)
+  code: pip package `perch-hoplite` with TensorFlow (requirements-perch.txt)
+  license: see the Kaggle model page
+  redistribute: false
+  sha256: null
+  embedding_dim: 1536
+  preprocessing: {sample_rate: 32000, window_seconds: 5.0}
+perch_v2_onnx:
+  kind: audio_encoder
+  optional: true
+  file: perch_v2.onnx
+  repository: https://github.com/google-research/perch-hoplite
+  acquisition: huggingface
+  hf_repo: justinchuby/Perch-onnx
+  hf_file: perch_v2.onnx
+  page: https://huggingface.co/justinchuby/Perch-onnx
+  instructions: >-
+    The ONNX export of Perch v2 that Google's perch-hoplite package loads for its perch_v2_onnx preset.
+    With internet: python -m scripts.download_weights --only perch_v2_onnx. Offline: attach the file as a dataset.
+  version: Perch v2 (ONNX export)
+  code: onnxruntime (intelligence/audio_encoder.py PerchOnnxEncoder)
+  license: see the Perch v2 model page on Kaggle (google/bird-vocalization-classifier)
+  redistribute: false
+  sha256: null
+  embedding_dim: 1536
+  preprocessing: {sample_rate: 32000, window_seconds: 5.0, peak_norm: 0.25}
+bioclip2:
+  kind: visual_encoder
+  optional: true
+  file: bioclip-2
+  repository: https://huggingface.co/imageomics/bioclip-2
+  acquisition: huggingface
+  hf_repo: imageomics/bioclip-2
+  page: https://huggingface.co/imageomics/bioclip-2
+  instructions: >-
+    With internet: python -m scripts.download_weights --only bioclip2 (downloads the repository folder).
+    Offline: attach that folder as a dataset; it is loaded with open_clip's local-dir option.
+  version: BioCLIP 2 (ViT-L/14, TreeOfLife-200M)
+  code: open_clip_torch
+  license: MIT
+  redistribute: true
+  sha256: null
+  embedding_dim: 768
+  preprocessing: {input_size: 224, normalisation: clip}
+bioclip:
+  kind: visual_encoder
+  optional: true
+  file: bioclip
+  repository: https://huggingface.co/imageomics/bioclip
+  acquisition: huggingface
+  hf_repo: imageomics/bioclip
+  page: https://huggingface.co/imageomics/bioclip
+  instructions: python -m scripts.download_weights --only bioclip
+  version: BioCLIP (ViT-B/16, TreeOfLife-10M)
+  code: open_clip_torch
+  license: MIT
+  redistribute: true
+  sha256: null
+  embedding_dim: 512
+  preprocessing: {input_size: 224, normalisation: clip}

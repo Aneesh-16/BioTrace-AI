@@ -1,0 +1,160 @@
+# BioTrace AI base configuration. kaggle.yaml / local.yaml / fixture.yaml override this via `extends`.
+project: {name: "BioTrace AI", version: "1.0.0", seed: 42}
+
+paths:
+  datasets: datasets
+  manifest: datasets/manifests/validated_manifest.parquet   # produced by the validation engine
+  occurrences: datasets/manifests/gbif_occurrences.parquet  # optional
+  weights: pretrained_weights
+  embeddings: embeddings
+  checkpoints: checkpoints
+  outputs: outputs
+
+runtime:
+  device: auto            # auto | cpu | cuda | cuda:0
+  num_workers: 2
+  mixed_precision: true
+  initial_batch_size: 32  # embedding extraction; halved automatically on CUDA OOM
+  torch_threads: 0        # 0 = library default
+
+audio:
+  encoder: beats          # beats | perch_v2_onnx | beats+perch_v2_onnx (joined) | perch_v2 (TensorFlow) | handcrafted
+  window_seconds: 5.0
+  overlap: 0.5
+  max_seconds: 120        # longer recordings are read up to this point (recorded in warnings)
+  target_rms_dbfs: -23.0
+  max_gain_db: 30.0       # never amplify near-silence without limit
+  silence_dbfs: -60.0
+  clipping_level: 0.999
+  clipping_reject_fraction: 0.05
+  mel: {n_fft: 1024, hop: 320, n_mels: 64}
+  beats:
+    sample_rate: 16000
+    checkpoint: BEATs_iter3_plus_AS2M.pt
+  handcrafted: {sample_rate: 32000}
+  # Signals above the encoder's Nyquist limit:
+  #   flag        -> warn and report the energy fraction
+  #   time_expand -> slow the window so high frequencies fall in band (use the same setting to train)
+  high_frequency: {policy: flag, energy_fraction: 0.2, time_expand_factor: 4}
+  augmentation:
+    enabled: true
+    copies: 1             # augmented copies per training recording
+    noise_mix_prob: 0.5
+    call_mix_prob: 0.3    # overlap two training calls of different species; both labels stay positive
+    snr_db: [-3, 20]      # first real run: accuracy fell from 0.85 to 0.75 at 10 dB and 0.68 at 0 dB
+    gain_db: [-6, 6]
+    max_shift_seconds: 1.0
+    time_mask_prob: 0.3
+    max_time_mask_seconds: 0.3
+    freq_mask_prob: 0.0   # off: narrow-band calls can be erased; raise only if biologically appropriate
+    max_freq_mask_hz: 500
+
+image:
+  encoder: dinov2_vits14  # dinov2_vits14 | dinov2_vitb14 | handcrafted
+  input_size: 224
+  detector: megadetector  # megadetector | full_frame
+  detector_checkpoint: md_v5a.0.1.pt
+  detection_threshold: 0.2
+  candidate_threshold: 0.05
+  crop_padding: 0.1
+  max_crops: 12
+  min_box_side: 0.01
+  blur_low: 15.0          # variance of Laplacian on a 512 px image
+  blur_good: 150.0
+  allow_full_frame_fallback: true   # always reported as a limitation
+  tta_flip: true          # average each crop's embedding with its mirror image (pretrained encoders)
+  augmentation:           # training only: make clean photos look like camera-trap frames
+    enabled: true
+    copies: 1
+    night_ir_prob: 0.3    # greyscale, low contrast, as with infrared night images
+    dark_prob: 0.4
+    blur_prob: 0.4
+    max_blur_fraction: 0.03   # first real run: accuracy fell to 0.18 at a 3% blur radius
+    partial_crop_prob: 0.4   # animal partly outside the frame
+    noise_prob: 0.4
+
+validation:
+  allowed_licenses: [cc0, cc-by, cc-by-nc, cc-by-sa, cc-by-nc-sa, cdla-permissive, public-domain, organiser, synthetic]
+  no_derivatives_policy: quarantine   # CC ND recordings: quarantine | accept
+  xeno_canto_qualities: [A, B]
+  inat_quality_grades: [research]
+  min_audio_seconds: 1.0
+  min_image_side: 64
+  phash_distance: 4
+  audio_fingerprint_similarity: 0.999
+  max_coordinate_uncertainty_m: 25000
+  manual_review_samples: 50
+
+splits:
+  train: 0.6
+  validation: 0.15
+  calibration: 0.1
+  test: 0.15
+  unknown_dev_fraction: 0.1
+  unknown_test_fraction: 0.1
+  min_species_for_holdout: 6
+  min_groups_per_known_species: 8     # species with fewer independent recordings/observations are left out of training
+  resplit: true                       # recompute splits at training time with the current settings
+  kingdoms: [Animalia]               # other kingdoms (e.g. plants returned by a name search) are excluded
+  respect_official_folds: true        # ESC-50: 1-3 train, 4 validation+calibration, 5 test
+  group_by_site: false                # true = stricter, site-independent camera-trap evaluation
+  session_window_minutes: 30
+
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  encoder_learning_rate: 0.00001
+  batch_size: 64
+  max_epochs: 20
+  patience: 4
+  dropout: 0.2
+  weight_decay: 0.0001
+  hidden_dim: 256
+  knn_k: 5
+  presumed_negative_weight: 0.5       # species not listed on an incompletely annotated recording
+  selection_margin: 0.01              # simpler head wins unless a larger one beats it by this much
+  compare_handcrafted_baseline: true
+  finetune_encoder: false
+  finetune_min_gain: 0.01
+
+open_set:
+  k: 5
+  default_weights: {confidence: 0.3, prototype: 0.35, knn: 0.35}   # mahalanobis and energy start at 0; see method selection
+  method_margin: 0.01                 # another method replaces the default only if it beats it by this AUROC on dev unknowns
+  use_isolation_forest: false
+  space: auto                         # raw | whitened | auto (chosen on development unknowns)
+  known_rejection_target: 0.05        # share of known dev samples allowed above the unknown threshold
+  min_dev_unknown_for_learned: 30
+  min_dev_unknown_for_tuning: 8
+  min_presence: auto                  # auto = balanced development accuracy, or a fixed number
+  min_noise: 0.5
+  min_quality: 0.25
+
+fusion:
+  conflict_confidence: 0.5
+  ecology_max_adjustment: 0.15
+  association_reliability: {verified_event: 1.0, spatiotemporal: 0.7, unverified: 0.0}
+
+ecology:
+  geographic_scale_km: 200
+  min_occurrences: 10
+  min_seasonal_occurrences: 30
+  train_classifier: auto              # auto | never
+  min_samples_per_species: 20
+
+discovery:
+  min_cluster_size: 5
+  min_samples: 3
+  pca_dims: 32
+  link_max_km: 2.0
+  link_max_hours: 48
+
+priority:
+  weights: {novelty: 0.35, recurrence: 0.25, quality: 0.20, multimodal: 0.10, ecological: 0.10}
+  recurrence_saturation: 10           # independent events at which recurrence reaches 1.0
+  bands: {critical: 80, high: 60, medium: 40}
+
+evaluation:
+  stress_tests: true
+  stress_max_samples: 60
+  bootstrap: 200

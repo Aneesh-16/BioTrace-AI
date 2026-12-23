@@ -1,0 +1,3 @@
+set,species,n,clusters,coverage,outlier_rate,ari_all,nmi_all,ari_clustered,nmi_clustered,median_independent_events_per_cluster
+withheld_species,6.0,594.0,8.0,0.931,0.069,0.86,0.894,0.933,0.955,79.0
+all_evaluation_species,30.0,938.0,32.0,0.941,0.059,0.846,0.909,0.922,0.962,14.0

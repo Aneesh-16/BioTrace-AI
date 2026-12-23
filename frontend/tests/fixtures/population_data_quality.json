@@ -1,0 +1,206 @@
+[
+ {
+  "table": "surveys",
+  "issue": "survey_id: stray spaces or letter case",
+  "rows": 103,
+  "action": "normalised"
+ },
+ {
+  "table": "surveys",
+  "issue": "site_id: stray spaces or letter case",
+  "rows": 100,
+  "action": "normalised"
+ },
+ {
+  "table": "surveys",
+  "issue": "wave: stray spaces or letter case",
+  "rows": 88,
+  "action": "normalised"
+ },
+ {
+  "table": "surveys",
+  "issue": "firmware: stray spaces or letter case",
+  "rows": 113,
+  "action": "normalised"
+ },
+ {
+  "table": "surveys",
+  "issue": "modality: stray spaces or letter case",
+  "rows": 89,
+  "action": "normalised"
+ },
+ {
+  "table": "surveys",
+  "issue": "time_of_day: stray spaces or letter case",
+  "rows": 55,
+  "action": "normalised"
+ },
+ {
+  "table": "surveys",
+  "issue": "exact duplicate row",
+  "rows": 104,
+  "action": "removed"
+ },
+ {
+  "table": "surveys",
+  "issue": "active_minutes negative or above scheduled",
+  "rows": 34,
+  "action": "set to missing, then imputed from the same site, wave and modality"
+ },
+ {
+  "table": "surveys",
+  "issue": "active_minutes missing",
+  "rows": 57,
+  "action": "imputed from the same site, wave and modality"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "survey_id: stray spaces or letter case",
+  "rows": 667,
+  "action": "normalised"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "species_id: stray spaces or letter case",
+  "rows": 728,
+  "action": "normalised"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "reported_detection written as true/false",
+  "rows": 213,
+  "action": "converted to 1/0"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "reported_detection missing or unreadable",
+  "rows": 4799,
+  "action": "score used if present"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "model_score written as a percentage",
+  "rows": 263,
+  "action": "divided by 100"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "model_score outside 0-1",
+  "rows": 200,
+  "action": "set to missing"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "model_score missing",
+  "rows": 5184,
+  "action": "flag used if present"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "event_count negative (sentinel -1)",
+  "rows": 138,
+  "action": "set to missing"
+ },
+ {
+  "table": "detector_outputs",
+  "issue": "exact duplicate row",
+  "rows": 1037,
+  "action": "removed"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "site_id: stray spaces or letter case",
+  "rows": 16,
+  "action": "normalised"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "wave: stray spaces or letter case",
+  "rows": 9,
+  "action": "normalised"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "duplicate site and wave",
+  "rows": 12,
+  "action": "first kept"
+ },
+ {
+  "table": "surveys",
+  "issue": "noise_index outside 0-1 (sentinels -0.25 / 1.27)",
+  "rows": 37,
+  "action": "set to missing"
+ },
+ {
+  "table": "surveys",
+  "issue": "noise_index missing",
+  "rows": 129,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ },
+ {
+  "table": "surveys",
+  "issue": "obstruction_index outside 0-1 (sentinels -0.25 / 1.27)",
+  "rows": 39,
+  "action": "set to missing"
+ },
+ {
+  "table": "surveys",
+  "issue": "obstruction_index missing",
+  "rows": 153,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ },
+ {
+  "table": "surveys",
+  "issue": "rain_index outside 0-1 (sentinels -0.25 / 1.27)",
+  "rows": 34,
+  "action": "set to missing"
+ },
+ {
+  "table": "surveys",
+  "issue": "rain_index missing",
+  "rows": 139,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "canopy_fraction outside 0-1 (sentinels -0.25 / 1.27)",
+  "rows": 4,
+  "action": "set to missing"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "canopy_fraction missing",
+  "rows": 6,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "fragmentation missing",
+  "rows": 14,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "disturbance_index outside 0-1 (sentinels -0.25 / 1.27)",
+  "rows": 5,
+  "action": "set to missing"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "disturbance_index missing",
+  "rows": 10,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "water_availability outside 0-1 (sentinels -0.25 / 1.27)",
+  "rows": 6,
+  "action": "set to missing"
+ },
+ {
+  "table": "habitat_by_wave",
+  "issue": "water_availability missing",
+  "rows": 14,
+  "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+ }
+]

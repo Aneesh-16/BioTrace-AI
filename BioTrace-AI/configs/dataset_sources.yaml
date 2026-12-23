@@ -1,0 +1,106 @@
+# Dataset sources. Every endpoint below is documented by its provider (see docs/DATASETS.md).
+# Collection limits are targets, not promises: actual counts are reported after each run.
+profiles:
+  lightweight: {max_species: 30, per_species: 100, occurrences_per_species: 300, esc50: true}
+  standard:    {max_species: 100, per_species: 200, occurrences_per_species: 600, esc50: true}
+  extended:    {max_species: 500, per_species: 1000, occurrences_per_species: 3000, esc50: true}
+
+limits:
+  max_storage_gb: 15
+  max_minutes: 180
+
+organiser:                 # always used first when present
+  enabled: true
+  directory: null          # e.g. /kaggle/input/ooty-hacks-data
+  metadata_csv: null       # relative to directory
+  # canonical column -> organiser column. Fill in once the dataset is released.
+  columns: {file_path: file_path, scientific_name: scientific_name, timestamp: timestamp,
+            latitude: latitude, longitude: longitude, site_id: site_id}
+  license: organiser
+
+xeno_canto:
+  enabled: true
+  endpoint: https://xeno-canto.org/api/3/recordings
+  api_key_env: XENO_CANTO_API_KEY   # free key from your xeno-canto account page
+  requests_per_second: 1
+  parallel_downloads: 2
+  per_page: 100
+  qualities: [A, B]
+  max_length_seconds: 180
+  exclude_ids: []                   # add catalogue numbers whose identification is disputed
+
+inaturalist:
+  enabled: true
+  endpoint: https://api.inaturalist.org/v1/observations
+  requests_per_second: 1            # provider guidance: about 1/s and 10k/day
+  max_gb_per_hour: 4                # provider limit: 5 GB/h, 24 GB/day
+  parallel_downloads: 2
+  photo_size: medium                # square | small | medium | large | original
+  photo_licenses: [cc0, cc-by, cc-by-nc, cc-by-sa, cc-by-nc-sa]
+  photos_per_observation: 1
+
+gbif:
+  enabled: true
+  match_endpoint: https://api.gbif.org/v1/species/match
+  occurrence_endpoint: https://api.gbif.org/v1/occurrence/search
+  requests_per_second: 2
+  page_size: 300
+
+lila:
+  enabled: false                    # large metadata download; enable deliberately
+  labels_url: https://lila.science/public/lila_image_urls_and_labels.csv.zip
+  cloud: gcp                        # gcp | aws | azure
+  requests_per_second: 10
+  parallel_downloads: 4
+  # Datasets are downloaded only if listed here with a licence your team has checked on lila.science.
+  datasets:
+    "SWG Camera Traps": cdla-permissive     # Vietnam and Laos; sequence-level labels are common
+  include_blank_images: 200
+
+esc50:
+  enabled: true
+  archive_url: https://github.com/karoldvl/ESC-50/archive/master.zip
+  license: cc-by-nc
+  # Category -> role. Animal categories are sound classes, not species-level identifications.
+  animals: [dog, rooster, pig, cow, frog, cat, hen, insects, sheep, crow, chirping_birds, crickets]
+  noise: [rain, sea_waves, crackling_fire, water_drops, wind, pouring_water, thunderstorm, footsteps, helicopter,
+          chainsaw, siren, car_horn, engine, train, church_bells, airplane, fireworks, hand_saw]
+
+regions:
+  western_ghats: {country: IN, country_name: India, bbox: [8.0, 72.8, 21.2, 78.3]}   # S, W, N, E
+  india:         {country: IN, country_name: India, bbox: null}
+
+default_region: western_ghats
+
+# Names are resolved against the GBIF backbone at run time; synonyms map to accepted taxa.
+target_species:
+  - Pavo cristatus
+  - Gallus sonneratii
+  - Galloperdix spadicea
+  - Psilopogon viridis
+  - Psilopogon malabaricus
+  - Pycnonotus jocosus
+  - Orthotomus sutorius
+  - Copsychus saularis
+  - Eudynamys scolopaceus
+  - Centropus sinensis
+  - Halcyon smyrnensis
+  - Corvus splendens
+  - Acridotheres tristis
+  - Acridotheres fuscus
+  - Dicrurus paradiseus
+  - Buceros bicornis
+  - Ocyceros griseus
+  - Harpactes fasciatus
+  - Myophonus horsfieldii
+  - Gracula indica
+  - Axis axis
+  - Rusa unicolor
+  - Elephas maximus
+  - Sus scrofa
+  - Bos gaurus
+  - Panthera pardus
+  - Cuon alpinus
+  - Macaca radiata
+  - Ratufa indica
+  - Funambulus palmarum

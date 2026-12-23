@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "observation unknown-id does not exist",
+    "details": null
+  }
+}

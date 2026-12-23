@@ -1,0 +1,5 @@
+extends: kaggle.yaml
+# Biology-specific encoders. Run after the kaggle.yaml baseline and keep whichever wins on validation.
+# Needs internet once (Hugging Face) or the weight folders attached as datasets.
+audio: {encoder: beats+perch_v2_onnx}
+image: {encoder: bioclip2}

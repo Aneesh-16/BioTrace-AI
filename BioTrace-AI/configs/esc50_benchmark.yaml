@@ -1,0 +1,11 @@
+extends: lightweight.yaml
+# Real-audio benchmark of the acoustic pipeline. ESC-50 classes such as "dog" or "insects" are sound categories,
+# not species identifications. To benchmark BEATs: --set audio.encoder=beats
+paths:
+  datasets: datasets/esc50_benchmark
+  manifest: datasets/esc50_benchmark/manifests/validated_manifest.parquet
+  occurrences: datasets/esc50_benchmark/manifests/none.parquet
+  embeddings: embeddings/esc50_benchmark
+  checkpoints: checkpoints/esc50_benchmark
+  outputs: outputs/esc50_benchmark
+splits: {unknown_dev_fraction: 0.17, unknown_test_fraction: 0.17}

@@ -1,0 +1,1019 @@
+{
+  "modalities": {
+    "audio": {
+      "encoder": "beats-iter3plus+perch-v2-onnx",
+      "selected_head": "mlp_balanced",
+      "mode": "sigmoid",
+      "training_seconds": 288.5,
+      "known_species": {
+        "n": 67,
+        "classes": 12,
+        "accuracy": 0.9402985074626866,
+        "precision_macro": 0.9499007936507936,
+        "recall_macro": 0.9547258297258296,
+        "f1_macro": 0.945934620934621,
+        "accuracy_ci95": [
+          0.8656716417910447,
+          0.9854477611940299
+        ],
+        "f1_macro_ci95": [
+          0.8836714027716349,
+          0.9913333333333334
+        ],
+        "files_without_detected_animal": 0
+      },
+      "per_species": [
+        {
+          "species_id": "gbif:2493969",
+          "test_files": 4,
+          "train_files": 22,
+          "train_groups": 19,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        {
+          "species_id": "gbif:5789039",
+          "test_files": 7,
+          "train_files": 26,
+          "train_groups": 20,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334
+        },
+        {
+          "species_id": "gbif:5228328",
+          "test_files": 6,
+          "train_files": 35,
+          "train_groups": 31,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        {
+          "species_id": "gbif:2486151",
+          "test_files": 6,
+          "train_files": 30,
+          "train_groups": 26,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.9230769230769231
+        },
+        {
+          "species_id": "gbif:2489005",
+          "test_files": 7,
+          "train_files": 26,
+          "train_groups": 22,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333
+        },
+        {
+          "species_id": "gbif:7796884",
+          "test_files": 11,
+          "train_files": 29,
+          "train_groups": 22,
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523
+        },
+        {
+          "species_id": "gbif:2473696",
+          "test_files": 2,
+          "train_files": 4,
+          "train_groups": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2482499",
+          "test_files": 5,
+          "train_files": 25,
+          "train_groups": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2493028",
+          "test_files": 6,
+          "train_files": 29,
+          "train_groups": 27,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:5227765",
+          "test_files": 8,
+          "train_files": 25,
+          "train_groups": 17,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:5232005",
+          "test_files": 3,
+          "train_files": 15,
+          "train_groups": 15,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:8157718",
+          "test_files": 2,
+          "train_files": 3,
+          "train_groups": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "multilabel": {
+        "mAP": 0.951581420156781,
+        "f1_micro": 0.8951048951048951,
+        "f1_macro": 0.8958900434603762,
+        "threshold": 0.36
+      },
+      "calibration_ece_all_labels": 0.004828582896826396,
+      "calibration_ece": 0.026093593777607206,
+      "open_set": {
+        "withheld_test_species": [
+          "gbif:5232051",
+          "gbif:6092114",
+          "gbif:7261386"
+        ],
+        "thresholds": {
+          "accept_confidence": 0.36,
+          "min_presence": 0.2,
+          "min_quality": 0.25,
+          "min_noise": 0.5,
+          "conflict_confidence": 0.9,
+          "known_max": 0.658369931300681,
+          "unknown_min": 0.690829469070147,
+          "basis": "101 known and 81 withheld-species development samples"
+        },
+        "weights": {
+          "prototype": 1.0
+        },
+        "learned_model": {
+          "leave_species_out_auroc": 0.9480339538298675,
+          "adopted": false
+        },
+        "space": "whitened",
+        "method_selection": {
+          "chosen": "prototype",
+          "dev_auroc": {
+            "default hybrid": 0.9580735851362914,
+            "tuned hybrid": 0.9651631829849652,
+            "confidence": 0.9258036914802591,
+            "prototype": 0.9685857474636352,
+            "knn": 0.9502505806136168,
+            "mahalanobis": 0.9150470602615817,
+            "energy": 0.9415719349712749
+          }
+        },
+        "space_development_auroc": {
+          "raw": 0.9568512406796236,
+          "whitened": 0.9685857474636352
+        },
+        "development_methods": {
+          "confidence": {
+            "auroc": 0.9258036914802591,
+            "auprc": 0.8837592292661881,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          },
+          "prototype": {
+            "auroc": 0.9685857474636352,
+            "auprc": 0.9581686154602411,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          },
+          "knn": {
+            "auroc": 0.9502505806136168,
+            "auprc": 0.9337669940086569,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          },
+          "mahalanobis": {
+            "auroc": 0.9150470602615817,
+            "auprc": 0.8414092287934366,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          },
+          "energy": {
+            "auroc": 0.9415719349712749,
+            "auprc": 0.8888566588450714,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          },
+          "default hybrid": {
+            "auroc": 0.9580735851362914,
+            "auprc": 0.941927051691401,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          },
+          "hybrid": {
+            "auroc": 0.9685857474636352,
+            "auprc": 0.9581686154602411,
+            "n_known": 101,
+            "n_unknown": 81,
+            "auprc_chance": 0.44505494505494503
+          }
+        },
+        "test_methods": {
+          "confidence_only": {
+            "auroc": 0.8569222851260936,
+            "auprc": 0.6448239076903852,
+            "n_known": 67,
+            "n_unknown": 29,
+            "auprc_chance": 0.3020833333333333,
+            "auroc_ci95": [
+              0.7796062789500772,
+              0.9279722079258879
+            ]
+          },
+          "prototype_distance": {
+            "auroc": 0.9166237776634072,
+            "auprc": 0.7139340016470335,
+            "n_known": 67,
+            "n_unknown": 29,
+            "auprc_chance": 0.3020833333333333,
+            "auroc_ci95": [
+              0.843000514668039,
+              0.9692228512609368
+            ]
+          },
+          "knn_distance": {
+            "auroc": 0.9027277406073083,
+            "auprc": 0.6834614875413433,
+            "n_known": 67,
+            "n_unknown": 29,
+            "auprc_chance": 0.3020833333333333,
+            "auroc_ci95": [
+              0.8295162120432322,
+              0.9619274318064849
+            ]
+          },
+          "mahalanobis": {
+            "auroc": 0.9006690684508493,
+            "auprc": 0.6950066625786817,
+            "n_known": 67,
+            "n_unknown": 29,
+            "auprc_chance": 0.3020833333333333,
+            "auroc_ci95": [
+              0.8339423571796191,
+              0.9557900154400412
+            ]
+          },
+          "energy": {
+            "auroc": 0.891919711785898,
+            "auprc": 0.6614408668842788,
+            "n_known": 67,
+            "n_unknown": 29,
+            "auprc_chance": 0.3020833333333333,
+            "auroc_ci95": [
+              0.8274060730828615,
+              0.9536927431806485
+            ]
+          },
+          "hybrid": {
+            "auroc": 0.9166237776634072,
+            "auprc": 0.7139340016470335,
+            "n_known": 67,
+            "n_unknown": 29,
+            "auprc_chance": 0.3020833333333333,
+            "auroc_ci95": [
+              0.843000514668039,
+              0.9692228512609368
+            ]
+          }
+        },
+        "unknown_false_acceptance_rate": 0.2413793103448276,
+        "unknown_flagged_rate": 0.6206896551724138,
+        "known_species_rejection_rate": 0.07462686567164178,
+        "confidence_only_unknown_false_acceptance_rate": 0.6551724137931034,
+        "pretraining_note": "Withheld species were excluded from project training. A pretrained encoder may have met them before."
+      },
+      "noise": {
+        "noise_detection": {
+          "precision": 1.0,
+          "recall": 0.9290780141843972,
+          "f1": 0.9632352941176471,
+          "n": 331,
+          "positives": 141
+        },
+        "biological_presence": {
+          "precision": 0.9894736842105263,
+          "recall": 0.9894736842105263,
+          "f1": 0.9894736842105263,
+          "n": 331,
+          "positives": 190
+        },
+        "false_biological_detection_rate": 0.014184397163120567,
+        "noise_called_potentially_unknown_rate": 0.0070921985815602835,
+        "noise_called_known_species_rate": 0.0,
+        "noise_class": {
+          "n": 141,
+          "classes": 18,
+          "accuracy": 0.9219858156028369,
+          "precision_macro": 0.9237433862433863,
+          "recall_macro": 0.9236111111111112,
+          "f1_macro": 0.9196713870733478
+        }
+      },
+      "decision_table": {
+        "animal, species not labelled": {
+          "POTENTIALLY_UNKNOWN": 79,
+          "KNOWN_SPECIES": 9,
+          "AMBIGUOUS": 6
+        },
+        "known species": {
+          "KNOWN_SPECIES": 62,
+          "POTENTIALLY_UNKNOWN": 5
+        },
+        "noise": {
+          "ENVIRONMENTAL_NOISE": 131,
+          "AMBIGUOUS": 9,
+          "POTENTIALLY_UNKNOWN": 1
+        },
+        "withheld species": {
+          "POTENTIALLY_UNKNOWN": 18,
+          "KNOWN_SPECIES": 7,
+          "AMBIGUOUS": 4
+        }
+      },
+      "known_decision": {
+        "accepted_fraction": 0.9253731343283582,
+        "accuracy_when_accepted": 0.967741935483871
+      },
+      "clustering": {
+        "withheld_species": {
+          "species": 6,
+          "n": 110,
+          "clusters": 6,
+          "coverage": 0.6545454545454545,
+          "outlier_rate": 0.34545454545454546,
+          "ari_all": 0.273968558955208,
+          "nmi_all": 0.5270670484207896,
+          "ari_clustered": 0.6479026298630732,
+          "nmi_clustered": 0.8134605751870206,
+          "median_independent_events_per_cluster": 8.0
+        },
+        "all_evaluation_species": {
+          "species": 18,
+          "n": 177,
+          "clusters": 12,
+          "coverage": 0.6497175141242938,
+          "outlier_rate": 0.3502824858757062,
+          "ari_all": 0.24649338423722608,
+          "nmi_all": 0.6037640388884009,
+          "ari_clustered": 0.6631112347458196,
+          "nmi_clustered": 0.8213234939876495,
+          "median_independent_events_per_cluster": 6.5
+        }
+      },
+      "latency": {
+        "files": 10,
+        "median_seconds": 2.0081005120000555,
+        "p95_seconds": 6.43120655895036,
+        "device": "auto",
+        "includes": "decode, features, all heads, open-set scoring"
+      },
+      "ecological_adjustment": {
+        "validation": {
+          "files_with_ecological_evidence": 63,
+          "f1_macro_without": 0.9100777000777001,
+          "f1_macro_with": 0.9100777000777001
+        },
+        "test": {
+          "files_with_ecological_evidence": 67,
+          "f1_macro_without": 0.945934620934621,
+          "f1_macro_with": 0.945934620934621
+        },
+        "adjustment_enabled": false
+      },
+      "fine_tuning": {
+        "attempted": false
+      },
+      "stress_tests": {
+        "clean": {
+          "n": 60,
+          "accuracy": 0.95,
+          "known_species_rate": 0.9166666666666666,
+          "potentially_unknown_rate": 0.08333333333333333,
+          "environmental_noise_rate": 0.0,
+          "ambiguous_rate": 0.0
+        },
+        "environmental_noise_10db": {
+          "n": 60,
+          "accuracy": 0.9,
+          "known_species_rate": 0.85,
+          "potentially_unknown_rate": 0.13333333333333333,
+          "environmental_noise_rate": 0.0,
+          "ambiguous_rate": 0.016666666666666666
+        },
+        "environmental_noise_0db": {
+          "n": 60,
+          "accuracy": 0.9,
+          "known_species_rate": 0.7833333333333333,
+          "potentially_unknown_rate": 0.15,
+          "environmental_noise_rate": 0.016666666666666666,
+          "ambiguous_rate": 0.05
+        },
+        "overlapping_calls": {
+          "mixtures": 59,
+          "species_recall": 0.8389830508474576,
+          "both_species_found": 0.6779661016949152,
+          "note": "synthetic 0 dB mixtures of two real test recordings"
+        }
+      }
+    },
+    "image": {
+      "encoder": "bioclip2",
+      "selected_head": "logistic_regression",
+      "mode": "softmax",
+      "training_seconds": 160.2,
+      "known_species": {
+        "n": 344,
+        "classes": 24,
+        "accuracy": 0.9767441860465116,
+        "precision_macro": 0.9798032407407408,
+        "recall_macro": 0.9765692640692641,
+        "f1_macro": 0.9766813275283335,
+        "accuracy_ci95": [
+          0.9593023255813954,
+          0.9912790697674418
+        ],
+        "f1_macro_ci95": [
+          0.957018174043703,
+          0.9902303848281433
+        ],
+        "files_without_detected_animal": 4
+      },
+      "per_species": [
+        {
+          "species_id": "gbif:5219436",
+          "test_files": 14,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.875
+        },
+        {
+          "species_id": "gbif:2489005",
+          "test_files": 13,
+          "train_files": 63,
+          "train_groups": 63,
+          "precision": 0.8666666666666667,
+          "recall": 1.0,
+          "f1": 0.9285714285714286
+        },
+        {
+          "species_id": "gbif:2489006",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286
+        },
+        {
+          "species_id": "gbif:5219461",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286
+        },
+        {
+          "species_id": "gbif:5227765",
+          "test_files": 11,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523
+        },
+        {
+          "species_id": "gbif:2440934",
+          "test_files": 14,
+          "train_files": 56,
+          "train_groups": 56,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "f1": 0.9629629629629629
+        },
+        {
+          "species_id": "gbif:2436612",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104
+        },
+        {
+          "species_id": "gbif:2473696",
+          "test_files": 14,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1": 0.9655172413793104
+        },
+        {
+          "species_id": "gbif:5232005",
+          "test_files": 15,
+          "train_files": 58,
+          "train_groups": 58,
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104
+        },
+        {
+          "species_id": "gbif:5789039",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871
+        },
+        {
+          "species_id": "gbif:2434317",
+          "test_files": 14,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2437246",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2437565",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2441025",
+          "test_files": 15,
+          "train_files": 59,
+          "train_groups": 59,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2476012",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2482499",
+          "test_files": 14,
+          "train_files": 61,
+          "train_groups": 61,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2486151",
+          "test_files": 13,
+          "train_files": 57,
+          "train_groups": 57,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2492680",
+          "test_files": 15,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2493028",
+          "test_files": 16,
+          "train_files": 64,
+          "train_groups": 64,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:2493969",
+          "test_files": 15,
+          "train_files": 59,
+          "train_groups": 59,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:5228328",
+          "test_files": 15,
+          "train_files": 58,
+          "train_groups": 57,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:7705930",
+          "test_files": 15,
+          "train_files": 59,
+          "train_groups": 59,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:7796884",
+          "test_files": 12,
+          "train_files": 62,
+          "train_groups": 62,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "species_id": "gbif:8157718",
+          "test_files": 14,
+          "train_files": 60,
+          "train_groups": 60,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "calibration_ece": 0.00882102151054154,
+      "open_set": {
+        "withheld_test_species": [
+          "gbif:5232051",
+          "gbif:6092114",
+          "gbif:7261386"
+        ],
+        "thresholds": {
+          "accept_confidence": 0.2,
+          "min_presence": 0.5,
+          "min_quality": 0.25,
+          "min_noise": 0.5,
+          "conflict_confidence": 0.9,
+          "known_max": 0.6152487043328075,
+          "unknown_min": 0.6539341884252107,
+          "basis": "592 known and 297 withheld-species development samples"
+        },
+        "weights": {
+          "confidence": 0.3,
+          "prototype": 0.35,
+          "knn": 0.35
+        },
+        "learned_model": {
+          "leave_species_out_auroc": 0.9924687579630916,
+          "adopted": false
+        },
+        "space": "raw",
+        "method_selection": {
+          "chosen": "default hybrid",
+          "dev_auroc": {
+            "default hybrid": 0.9876581126581127,
+            "tuned hybrid": 0.9917588042588044,
+            "confidence": 0.9785296660296661,
+            "prototype": 0.9638331513331514,
+            "knn": 0.9878287378287378,
+            "mahalanobis": 0.9421978796978797,
+            "energy": 0.9867139867139867
+          }
+        },
+        "space_development_auroc": {
+          "raw": 0.9876581126581127,
+          "whitened": 0.9841034216034216
+        },
+        "development_methods": {
+          "confidence": {
+            "auroc": 0.9785296660296661,
+            "auprc": 0.9443690249378173,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          },
+          "prototype": {
+            "auroc": 0.9638331513331514,
+            "auprc": 0.8774391713072855,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          },
+          "knn": {
+            "auroc": 0.9878287378287378,
+            "auprc": 0.9643930670059429,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          },
+          "mahalanobis": {
+            "auroc": 0.9421978796978797,
+            "auprc": 0.8123940140923291,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          },
+          "energy": {
+            "auroc": 0.9867139867139867,
+            "auprc": 0.9617274795256276,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          },
+          "default hybrid": {
+            "auroc": 0.9876581126581127,
+            "auprc": 0.9673523304245513,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          },
+          "hybrid": {
+            "auroc": 0.9876581126581127,
+            "auprc": 0.9673523304245513,
+            "n_known": 592,
+            "n_unknown": 297,
+            "auprc_chance": 0.3340832395950506
+          }
+        },
+        "test_methods": {
+          "confidence_only": {
+            "auroc": 0.9441116592279384,
+            "auprc": 0.9145420800900553,
+            "n_known": 344,
+            "n_unknown": 297,
+            "auprc_chance": 0.46333853354134164,
+            "auroc_ci95": [
+              0.9267569101871429,
+              0.9603638125440451
+            ]
+          },
+          "prototype_distance": {
+            "auroc": 0.9488881058648501,
+            "auprc": 0.8818975519150195,
+            "n_known": 344,
+            "n_unknown": 297,
+            "auprc_chance": 0.46333853354134164,
+            "auroc_ci95": [
+              0.9316285431837759,
+              0.967652298175554
+            ]
+          },
+          "knn_distance": {
+            "auroc": 0.9757164669955367,
+            "auprc": 0.9653654905701821,
+            "n_known": 344,
+            "n_unknown": 297,
+            "auprc_chance": 0.46333853354134164,
+            "auroc_ci95": [
+              0.9652782671678022,
+              0.98501169642158
+            ]
+          },
+          "mahalanobis": {
+            "auroc": 0.9221282593375617,
+            "auprc": 0.8189610618334386,
+            "n_known": 344,
+            "n_unknown": 297,
+            "auprc_chance": 0.46333853354134164,
+            "auroc_ci95": [
+              0.9000097878004855,
+              0.9431820628768304
+            ]
+          },
+          "energy": {
+            "auroc": 0.9470186359721243,
+            "auprc": 0.8899869370668902,
+            "n_known": 344,
+            "n_unknown": 297,
+            "auprc_chance": 0.46333853354134164,
+            "auroc_ci95": [
+              0.9314479582648186,
+              0.9636439491817399
+            ]
+          },
+          "hybrid": {
+            "auroc": 0.9682092240231774,
+            "auprc": 0.9501315492673741,
+            "n_known": 344,
+            "n_unknown": 297,
+            "auprc_chance": 0.46333853354134164,
+            "auroc_ci95": [
+              0.9566980365672226,
+              0.9813481226998668
+            ]
+          }
+        },
+        "unknown_false_acceptance_rate": 0.24414715719063546,
+        "unknown_flagged_rate": 0.5953177257525084,
+        "known_species_rejection_rate": 0.028735632183908046,
+        "confidence_only_unknown_false_acceptance_rate": 0.9933110367892977,
+        "pretraining_note": "Withheld species were excluded from project training. A pretrained encoder may have met them before."
+      },
+      "decision_table": {
+        "known species": {
+          "KNOWN_SPECIES": 325,
+          "AMBIGUOUS": 13,
+          "POTENTIALLY_UNKNOWN": 10
+        },
+        "withheld species": {
+          "POTENTIALLY_UNKNOWN": 178,
+          "KNOWN_SPECIES": 73,
+          "AMBIGUOUS": 48
+        }
+      },
+      "known_decision": {
+        "accepted_fraction": 0.9339080459770115,
+        "accuracy_when_accepted": 1.0
+      },
+      "clustering": {
+        "withheld_species": {
+          "species": 6,
+          "n": 594,
+          "clusters": 8,
+          "coverage": 0.930976430976431,
+          "outlier_rate": 0.06902356902356899,
+          "ari_all": 0.8595844697513289,
+          "nmi_all": 0.8939454323346645,
+          "ari_clustered": 0.9331717889192129,
+          "nmi_clustered": 0.9552935488208621,
+          "median_independent_events_per_cluster": 79.0
+        },
+        "all_evaluation_species": {
+          "species": 30,
+          "n": 938,
+          "clusters": 32,
+          "coverage": 0.94136460554371,
+          "outlier_rate": 0.05863539445628996,
+          "ari_all": 0.8462702124203482,
+          "nmi_all": 0.9091396373613719,
+          "ari_clustered": 0.9223429504167507,
+          "nmi_clustered": 0.9622615423040919,
+          "median_independent_events_per_cluster": 14.0
+        }
+      },
+      "latency": {
+        "files": 10,
+        "median_seconds": 0.3959805285003313,
+        "p95_seconds": 0.48759898255066214,
+        "device": "auto",
+        "includes": "decode, features, all heads, open-set scoring"
+      },
+      "ecological_adjustment": {
+        "validation": {
+          "files_with_ecological_evidence": 351,
+          "f1_macro_without": 0.9800348603801717,
+          "f1_macro_with": 0.9800348603801717
+        },
+        "test": {
+          "files_with_ecological_evidence": 344,
+          "f1_macro_without": 0.9766813275283335,
+          "f1_macro_with": 0.9796537169949758
+        },
+        "adjustment_enabled": false
+      },
+      "fine_tuning": {
+        "attempted": false
+      },
+      "stress_tests": {
+        "clean": {
+          "n": 60,
+          "accuracy": 0.9666666666666667,
+          "known_species_rate": 0.9333333333333333,
+          "potentially_unknown_rate": 0.05,
+          "environmental_noise_rate": 0.0,
+          "ambiguous_rate": 0.016666666666666666
+        },
+        "blur_radius_1pct": {
+          "n": 60,
+          "accuracy": 0.8775510204081632,
+          "known_species_rate": 0.5833333333333334,
+          "potentially_unknown_rate": 0.21666666666666667,
+          "environmental_noise_rate": 0.0,
+          "ambiguous_rate": 0.2
+        },
+        "blur_radius_3pct": {
+          "n": 60,
+          "accuracy": 0.8,
+          "known_species_rate": 0.0,
+          "potentially_unknown_rate": 0.05,
+          "environmental_noise_rate": 0.0,
+          "ambiguous_rate": 0.95
+        }
+      }
+    }
+  },
+  "fusion": {
+    "evaluated": false,
+    "paired_events": 0,
+    "note": "Fusion weights are a heuristic (quality x development reliability) and are not validated on paired data.",
+    "reason": "only 0 verified audio-image events in the evaluation data; none were constructed artificially"
+  },
+  "gpu_peak_memory_mb": {
+    "cuda:0": 3355.5,
+    "cuda:1": 0.0
+  },
+  "species_left_out": {},
+  "model_version": "4703a5783842",
+  "synthetic_fixture": false,
+  "hardware": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "vram_gb": 14.6
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "vram_gb": 14.6
+      }
+    ],
+    "note": "VRAM is per GPU; it is never pooled across devices."
+  },
+  "ecological_model": {
+    "trained": true,
+    "species": [
+      "gbif:2434317",
+      "gbif:2436612",
+      "gbif:2437246",
+      "gbif:2437565",
+      "gbif:2440934",
+      "gbif:2441025",
+      "gbif:2473696",
+      "gbif:2476012",
+      "gbif:2482499",
+      "gbif:2486151",
+      "gbif:2489005",
+      "gbif:2489006",
+      "gbif:2492680",
+      "gbif:2493028",
+      "gbif:2493969",
+      "gbif:5219436",
+      "gbif:5219461",
+      "gbif:5227765",
+      "gbif:5228328",
+      "gbif:5232005",
+      "gbif:5789039",
+      "gbif:7705930",
+      "gbif:7796884",
+      "gbif:8157718"
+    ],
+    "samples": 1691,
+    "random_cv_accuracy": 0.1620351124716039,
+    "new_place_cv_accuracy": 0.13365057170090994,
+    "chance": 0.041666666666666664,
+    "places": 526,
+    "shortcut_gap": 0.028384540770693967,
+    "interpretation": "A large gap means the model memorises places instead of learning ecology."
+  },
+  "candidate_clusters": 0,
+  "total_seconds": 4163.1,
+  "config": {
+    "audio_encoder": "beats+perch_v2_onnx",
+    "image_encoder": "bioclip2",
+    "detector": "megadetector"
+  }
+}

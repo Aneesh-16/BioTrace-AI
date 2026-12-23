@@ -1,0 +1,25 @@
+{
+  "observations": 3,
+  "by_status": {
+    "completed": 3
+  },
+  "subjects_by_decision": {
+    "KNOWN_SPECIES": 2,
+    "POTENTIALLY_UNKNOWN": 1,
+    "ENVIRONMENTAL_NOISE": 1,
+    "AMBIGUOUS": 0
+  },
+  "distinct_known_species": 2,
+  "unfamiliar_candidates": 1,
+  "clusters": 1,
+  "priority_bands": {
+    "High": 1,
+    "Low": 2
+  },
+  "mean_confidence_known": 0.7214,
+  "mean_quality": 0.8309,
+  "reviews": 0,
+  "observations_per_month": {
+    "2025-06": 3
+  }
+}

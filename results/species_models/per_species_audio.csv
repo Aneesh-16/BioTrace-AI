@@ -1,0 +1,13 @@
+species_id,scientific_name,common_name,test_files,train_files,f1,precision,recall
+gbif:2473696,Galloperdix spadicea,Red spurfowl,2,4,1.0,1.0,1.0
+gbif:2482499,Corvus splendens,House crow,5,25,1.0,1.0,1.0
+gbif:2493028,Orthotomus sutorius,Common tailorbird,6,29,1.0,1.0,1.0
+gbif:5227765,Gallus sonneratii,Grey junglefowl,8,25,1.0,1.0,1.0
+gbif:5232005,Centropus sinensis,Greater coucal,3,15,1.0,1.0,1.0
+gbif:8157718,Psilopogon malabaricus,Malabar barbet,2,3,1.0,1.0,1.0
+gbif:7796884,Psilopogon viridis,White-cheeked barbet,11,29,0.952,1.0,0.909
+gbif:2489005,Acridotheres tristis,Common myna,7,26,0.933,0.875,1.0
+gbif:2486151,Pycnonotus jocosus,Red-whiskered bulbul,6,30,0.923,0.857,1.0
+gbif:5228328,Halcyon smyrnensis,White-throated kingfisher,6,35,0.909,1.0,0.833
+gbif:5789039,Myophonus horsfieldii,Malabar whistling thrush,7,26,0.833,1.0,0.714
+gbif:2493969,Dicrurus paradiseus,Greater racket-tailed drongo,4,22,0.8,0.667,1.0

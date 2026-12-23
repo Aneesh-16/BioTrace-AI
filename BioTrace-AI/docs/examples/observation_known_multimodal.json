@@ -1,0 +1,482 @@
+{
+  "observation_id": "fdde0b23c74a453f9e0d254b730472c4",
+  "event_id": "fdde0b23c74a453f9e0d254b730472c4",
+  "status": "completed",
+  "error": null,
+  "model_version": "3c9ef06406a8",
+  "created_at": "2026-12-19T13:36:01.228756Z",
+  "media": [
+    {
+      "media_id": "6cfa62a6da89480eb455089673c93949",
+      "modality": "audio",
+      "original_name": "a0_0.wav",
+      "size_bytes": 176444,
+      "duplicate_of": null,
+      "url": "/v1/media/6cfa62a6da89480eb455089673c93949",
+      "spectrogram_url": "/v1/media/6cfa62a6da89480eb455089673c93949/spectrogram"
+    },
+    {
+      "media_id": "af5496b16c8c4db3a243d1dead396564",
+      "modality": "image",
+      "original_name": "i0_0.png",
+      "size_bytes": 157963,
+      "duplicate_of": null,
+      "url": "/v1/media/af5496b16c8c4db3a243d1dead396564",
+      "spectrogram_url": null
+    }
+  ],
+  "environment": {
+    "timestamp": "2025-06-10T05:30:00+05:30",
+    "site_id": "demo-site",
+    "sensor_id": null,
+    "latitude": 11.41,
+    "longitude": 76.7,
+    "elevation": null,
+    "temperature": null,
+    "humidity": null,
+    "habitat": "forest",
+    "season": "monsoon"
+  },
+  "decision": "KNOWN_SPECIES",
+  "summary": "image: Synthetica beta (0.53); audio: Synthetica alpha (0.91); modalities disagree; both results kept.",
+  "decisions": [
+    {
+      "unit_id": "f6faa356aa244b68bf4be71d0fd47af3",
+      "modality": "image",
+      "media_id": "af5496b16c8c4db3a243d1dead396564",
+      "decision": "KNOWN_SPECIES",
+      "species_id": "local:synthetica_beta",
+      "species_name": "Synthetica beta",
+      "closest_species_id": "local:synthetica_beta",
+      "closest_species_name": "Synthetica beta",
+      "confidence": 0.5327770882811935,
+      "uncertainty": 0.9344,
+      "novelty": 0.24858089088224425,
+      "novelty_components": {
+        "confidence": 0.1029,
+        "prototype": 0.3281,
+        "knn": 0.3053
+      },
+      "biological_presence": 0.9199822410775518,
+      "noise_score": 0.08001775892244822,
+      "quality": 1.0,
+      "top_species": [
+        {
+          "species_id": "local:synthetica_beta",
+          "scientific_name": "Synthetica beta",
+          "confidence": 0.5328
+        },
+        {
+          "species_id": "local:synthetica_alpha",
+          "scientific_name": "Synthetica alpha",
+          "confidence": 0.2029
+        },
+        {
+          "species_id": "local:synthetica_kappa",
+          "scientific_name": "Synthetica kappa",
+          "confidence": 0.0681
+        },
+        {
+          "species_id": "local:synthetica_eta",
+          "scientific_name": "Synthetica eta",
+          "confidence": 0.0656
+        },
+        {
+          "species_id": "local:synthetica_epsilon",
+          "scientific_name": "Synthetica epsilon",
+          "confidence": 0.0544
+        }
+      ],
+      "nearest_references": [
+        {
+          "species_id": "local:synthetica_beta",
+          "reference_id": "i1_13",
+          "cosine_distance": 0.8028
+        },
+        {
+          "species_id": "local:synthetica_beta",
+          "reference_id": "i1_11",
+          "cosine_distance": 0.8117
+        },
+        {
+          "species_id": "local:synthetica_alpha",
+          "reference_id": "i0_8",
+          "cosine_distance": 0.816
+        }
+      ],
+      "bounding_box": null,
+      "detector_confidence": null,
+      "intervals": null,
+      "ecology": {
+        "species_id": "local:synthetica_beta",
+        "plausibility": 0.1923,
+        "ecological_unusualness": 0.8077,
+        "habitat_compatibility": 0.05,
+        "geographic_plausibility": 0.5213,
+        "seasonal_plausibility": 0.2727,
+        "elevation_plausibility": null,
+        "temperature_plausibility": null,
+        "humidity_plausibility": null,
+        "model_probability": null,
+        "n_occurrences": 49,
+        "supporting_references": [
+          {
+            "reference": "synthetic-occurrence-1-10",
+            "distance_km": 104.0
+          },
+          {
+            "reference": "synthetic-occurrence-1-19",
+            "distance_km": 130.6
+          },
+          {
+            "reference": "synthetic-occurrence-1-14",
+            "distance_km": 156.2
+          }
+        ],
+        "flags": [
+          "low habitat compatibility (0.05) compared with documented records"
+        ],
+        "missing": [
+          "elevation_plausibility",
+          "temperature_plausibility",
+          "humidity_plausibility"
+        ]
+      },
+      "cluster_id": null,
+      "priority": {
+        "score": 35.18,
+        "band": "Low",
+        "components": {
+          "novelty": {
+            "value": 0.2486,
+            "weight": 0.35,
+            "effective_weight": 0.35,
+            "points": 8.7
+          },
+          "recurrence": {
+            "value": 0.0,
+            "weight": 0.25,
+            "effective_weight": 0.25,
+            "points": 0.0
+          },
+          "quality": {
+            "value": 0.92,
+            "weight": 0.2,
+            "effective_weight": 0.2,
+            "points": 18.4
+          },
+          "multimodal": {
+            "value": 0.0,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "points": 0.0
+          },
+          "ecological": {
+            "value": 0.8077,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "points": 8.08
+          }
+        },
+        "missing_components": [],
+        "note": "Scientific investigation priority, not the probability that a new species was found."
+      },
+      "explanation": {
+        "headline": "Matches the known species Synthetica beta.",
+        "decision_reasons": [
+          "confidence 0.53 meets the acceptance threshold 0.28",
+          "novelty 0.25 is within the known range (<= 0.29)"
+        ],
+        "supporting_evidence": [
+          "Synthetica beta has calibrated confidence 0.53 (threshold 0.28)",
+          "novelty 0.25 (known up to 0.29, unfamiliar from 0.70; confidence 0.10, prototype 0.33, knn 0.31)",
+          "closest reference species is Synthetica beta at cosine distance 0.81",
+          "biological presence score 0.92"
+        ],
+        "contrary_evidence": [
+          "ecological plausibility 0.19 for Synthetica beta from 49 occurrence records",
+          "low habitat compatibility (0.05) compared with documented records"
+        ],
+        "missing_evidence": [],
+        "caution": null,
+        "method": "deterministic template over model outputs"
+      }
+    },
+    {
+      "unit_id": "b0ece6bb9d78427a9861ccb436cfd601",
+      "modality": "audio",
+      "media_id": "6cfa62a6da89480eb455089673c93949",
+      "decision": "KNOWN_SPECIES",
+      "species_id": "local:synthetica_alpha",
+      "species_name": "Synthetica alpha",
+      "closest_species_id": "local:synthetica_alpha",
+      "closest_species_name": "Synthetica alpha",
+      "confidence": 0.910019734675631,
+      "uncertainty": 0.18,
+      "novelty": 0.11121811888580652,
+      "novelty_components": {
+        "confidence": 0.159,
+        "prototype": 0.0994,
+        "knn": 0.1037
+      },
+      "biological_presence": 0.9958001199971742,
+      "noise_score": 0.010809384681807845,
+      "quality": 1.0,
+      "top_species": [
+        {
+          "species_id": "local:synthetica_alpha",
+          "scientific_name": "Synthetica alpha",
+          "confidence": 0.91
+        },
+        {
+          "species_id": "local:synthetica_eta",
+          "scientific_name": "Synthetica eta",
+          "confidence": 0.0861
+        },
+        {
+          "species_id": "local:synthetica_beta",
+          "scientific_name": "Synthetica beta",
+          "confidence": 0.0722
+        },
+        {
+          "species_id": "local:synthetica_delta",
+          "scientific_name": "Synthetica delta",
+          "confidence": 0.0595
+        },
+        {
+          "species_id": "local:synthetica_zeta",
+          "scientific_name": "Synthetica zeta",
+          "confidence": 0.052
+        }
+      ],
+      "nearest_references": [
+        {
+          "species_id": "local:synthetica_alpha",
+          "reference_id": "a0_7",
+          "cosine_distance": 0.0188
+        },
+        {
+          "species_id": "local:synthetica_alpha",
+          "reference_id": "a0_4",
+          "cosine_distance": 0.0195
+        },
+        {
+          "species_id": "local:synthetica_alpha",
+          "reference_id": "a0_8",
+          "cosine_distance": 0.0206
+        }
+      ],
+      "bounding_box": null,
+      "detector_confidence": null,
+      "intervals": [
+        [
+          0.0,
+          4.0
+        ]
+      ],
+      "ecology": {
+        "species_id": "local:synthetica_alpha",
+        "plausibility": 0.2358,
+        "ecological_unusualness": 0.7642,
+        "habitat_compatibility": 1.0,
+        "geographic_plausibility": 0.2621,
+        "seasonal_plausibility": 0.05,
+        "elevation_plausibility": null,
+        "temperature_plausibility": null,
+        "humidity_plausibility": null,
+        "model_probability": null,
+        "n_occurrences": 49,
+        "supporting_references": [
+          {
+            "reference": "synthetic-occurrence-0-39",
+            "distance_km": 250.7
+          },
+          {
+            "reference": "synthetic-occurrence-0-15",
+            "distance_km": 276.2
+          },
+          {
+            "reference": "a0_13",
+            "distance_km": 276.4
+          }
+        ],
+        "flags": [
+          "low seasonal plausibility (0.05) compared with documented records"
+        ],
+        "missing": [
+          "elevation_plausibility",
+          "temperature_plausibility",
+          "humidity_plausibility"
+        ]
+      },
+      "cluster_id": null,
+      "priority": {
+        "score": 31.45,
+        "band": "Low",
+        "components": {
+          "novelty": {
+            "value": 0.1112,
+            "weight": 0.35,
+            "effective_weight": 0.35,
+            "points": 3.89
+          },
+          "recurrence": {
+            "value": 0.0,
+            "weight": 0.25,
+            "effective_weight": 0.25,
+            "points": 0.0
+          },
+          "quality": {
+            "value": 0.9958,
+            "weight": 0.2,
+            "effective_weight": 0.2,
+            "points": 19.92
+          },
+          "multimodal": {
+            "value": 0.0,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "points": 0.0
+          },
+          "ecological": {
+            "value": 0.7642,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "points": 7.64
+          }
+        },
+        "missing_components": [],
+        "note": "Scientific investigation priority, not the probability that a new species was found."
+      },
+      "explanation": {
+        "headline": "Matches the known species Synthetica alpha.",
+        "decision_reasons": [
+          "confidence 0.91 meets the acceptance threshold 0.30",
+          "novelty 0.11 is within the known range (<= 0.64)"
+        ],
+        "supporting_evidence": [
+          "Synthetica alpha has calibrated confidence 0.91 (threshold 0.30)",
+          "novelty 0.11 (known up to 0.64, unfamiliar from 0.88; confidence 0.16, prototype 0.10, knn 0.10)",
+          "closest reference species is Synthetica alpha at cosine distance 0.01",
+          "biological presence score 1.00",
+          "evidence at 0.0-4.0 s"
+        ],
+        "contrary_evidence": [
+          "ecological plausibility 0.24 for Synthetica alpha from 49 occurrence records",
+          "low seasonal plausibility (0.05) compared with documented records"
+        ],
+        "missing_evidence": [],
+        "caution": null,
+        "method": "deterministic template over model outputs"
+      }
+    }
+  ],
+  "audio": {
+    "quality": {
+      "quality_score": 1.0,
+      "duration_seconds": 4.0,
+      "native_sample_rate": 22050,
+      "rms_dbfs": -19.3,
+      "clipping_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "contrast_db": 36.32,
+      "is_silent": false
+    },
+    "preprocessing": {
+      "version": "audio-1",
+      "native_sample_rate": 22050,
+      "target_sample_rate": 32000,
+      "high_band_energy_fraction": 0.0,
+      "high_frequency_policy": "none",
+      "time_scale": 1
+    },
+    "presence": 0.9958001199971742,
+    "noise": 0.010809384681807845,
+    "noise_labels": [
+      {
+        "label": "synthetic_wind",
+        "score": 0.0108
+      },
+      {
+        "label": "synthetic_engine",
+        "score": 0.0104
+      },
+      {
+        "label": "synthetic_rain",
+        "score": 0.0064
+      }
+    ],
+    "novelty": 0.11121811888580652,
+    "timeline": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "presence": 0.9958,
+        "noise": 0.0108,
+        "novelty": 0.1112,
+        "top_species_id": "local:synthetica_alpha",
+        "confidence": 0.91
+      }
+    ]
+  },
+  "images": [
+    {
+      "image_index": 0,
+      "quality": {
+        "quality_score": 1.0,
+        "blur_variance": 1146.33,
+        "is_blurred": false,
+        "mean_brightness": 88.43,
+        "dark_fraction": 0.0,
+        "bright_fraction": 0.0,
+        "width": 320,
+        "height": 240
+      },
+      "detections": [],
+      "backend": "full_frame",
+      "localised": false,
+      "presence": 0.9199822410775518,
+      "novelty": 0.24858089088224425
+    }
+  ],
+  "fusion": {
+    "applied": false,
+    "association": "verified_event",
+    "association_reliability": 1.0,
+    "weights": {
+      "audio": 1.0,
+      "image": 0.6292
+    },
+    "fused_species": [],
+    "conflicts": [
+      {
+        "modalities": [
+          "audio",
+          "image"
+        ],
+        "species": {
+          "audio": [
+            "local:synthetica_alpha"
+          ],
+          "image": [
+            "local:synthetica_beta"
+          ]
+        },
+        "explanation": "The modalities support different species. They may have recorded different animals, so both predictions are kept."
+      }
+    ],
+    "corroborated_species": [],
+    "missing_modalities": [],
+    "strategy": "quality x development reliability (heuristic)",
+    "validated_on_paired_data": true,
+    "reason": "conflicting confident predictions were kept separate"
+  },
+  "warnings": [
+    "Animal detector not active: the whole frame was classified as one region, so individual animals cannot be separated or counted and background may influence the result.",
+    "This bundle was trained on a synthetic software fixture; its outputs have no biological meaning.",
+    "ecologically unusual for Synthetica alpha; flagged for review, not rejected",
+    "ecologically unusual for Synthetica beta; flagged for review, not rejected"
+  ],
+  "latency_seconds": 0.034,
+  "reviews": []
+}

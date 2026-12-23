@@ -1,0 +1,4793 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BioTrace AI",
+    "description": "Multimodal open-set biodiversity intelligence.\n\nEvery subject gets one decision: `KNOWN_SPECIES`, `POTENTIALLY_UNKNOWN`, `ENVIRONMENTAL_NOISE` or `AMBIGUOUS`.\n`POTENTIALLY_UNKNOWN` marks a candidate for expert investigation. It is never a claim that a new species was found.\n\nThe `/v1/population` endpoints (Ghost Population mission) separate genuine species loss from changes in detection effort,\nfirmware and conditions, and plan field verification within a budget. They need no model bundle.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Ready",
+        "description": "200 only when the database answers and a verified model bundle is loaded.",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyOut"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observations": {
+      "post": {
+        "tags": [
+          "observations"
+        ],
+        "summary": "Create Observation",
+        "description": "Stores the files and queues the analysis. Poll the job, then read the observation.",
+        "operationId": "create_observation_v1_observations_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_observation_v1_observations_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationAccepted"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/observations/{id}": {
+      "get": {
+        "tags": [
+          "observations"
+        ],
+        "summary": "Get Observation",
+        "operationId": "get_observation_v1_observations__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/observations/{id}/reviews": {
+      "post": {
+        "tags": [
+          "observations"
+        ],
+        "summary": "Add Review",
+        "description": "Records an expert's verdict. Reviews never change stored model output.",
+        "operationId": "add_review_v1_observations__id__reviews_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/observations/{id}/units/{unit_id}/attribution": {
+      "get": {
+        "tags": [
+          "observations"
+        ],
+        "summary": "Get Attribution",
+        "description": "Which parts of an animal crop support the species (occlusion, a model-agnostic method). Takes a few seconds.",
+        "operationId": "get_attribution_v1_observations__id__units__unit_id__attribution_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "species_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Species Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/observations/{id}/units/{unit_id}/attribution.png": {
+      "get": {
+        "tags": [
+          "observations"
+        ],
+        "summary": "Get Attribution Png",
+        "description": "The crop with the attribution overlaid: red supports the species, blue argues against it.",
+        "operationId": "get_attribution_png_v1_observations__id__units__unit_id__attribution_png_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "species_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Species Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/png": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_v1_jobs__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/media/{id}": {
+      "get": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Get Media",
+        "operationId": "get_media_v1_media__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/media/{id}/spectrogram": {
+      "get": {
+        "tags": [
+          "media"
+        ],
+        "summary": "Get Spectrogram",
+        "description": "Log-mel spectrogram (PNG) of the first 60 seconds.",
+        "operationId": "get_spectrogram_v1_media__id__spectrogram_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/species": {
+      "get": {
+        "tags": [
+          "species"
+        ],
+        "summary": "List Species",
+        "operationId": "list_species_v1_species_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeciesPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/clusters": {
+      "get": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "List Clusters",
+        "operationId": "list_clusters_v1_clusters_get",
+        "parameters": [
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "audio",
+                    "image"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/clusters/rebuild": {
+      "post": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "Rebuild Clusters",
+        "description": "Queues HDBSCAN over every stored unfamiliar subject.",
+        "operationId": "rebuild_clusters_v1_clusters_rebuild_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/clusters/{id}": {
+      "get": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "Get Cluster",
+        "operationId": "get_cluster_v1_clusters__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/investigations": {
+      "get": {
+        "tags": [
+          "discovery"
+        ],
+        "summary": "List Investigations",
+        "description": "Subjects ranked by Discovery Priority Score. By default only unfamiliar candidates are listed.",
+        "operationId": "list_investigations_v1_investigations_get",
+        "parameters": [
+          {
+            "name": "band",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Critical",
+                    "High",
+                    "Medium",
+                    "Low"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Band"
+            }
+          },
+          {
+            "name": "decision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "KNOWN_SPECIES",
+                    "POTENTIALLY_UNKNOWN",
+                    "ENVIRONMENTAL_NOISE",
+                    "AMBIGUOUS"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "POTENTIALLY_UNKNOWN",
+              "title": "Decision"
+            }
+          },
+          {
+            "name": "reviewed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reviewed"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/analytics/summary": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Summary",
+        "operationId": "analytics_summary_v1_analytics_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/species-distribution": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Species",
+        "description": "Counts reflect where and when people recorded, not animal abundance.",
+        "operationId": "analytics_species_v1_analytics_species_distribution_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DistributionItem"
+                  },
+                  "type": "array",
+                  "title": "Response Analytics Species V1 Analytics Species Distribution Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/geographic": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Geographic",
+        "operationId": "analytics_geographic_v1_analytics_geographic_get",
+        "parameters": [
+          {
+            "name": "decision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "KNOWN_SPECIES",
+                    "POTENTIALLY_UNKNOWN",
+                    "ENVIRONMENTAL_NOISE",
+                    "AMBIGUOUS"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decision"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 1000,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/models/current": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Current Model",
+        "operationId": "current_model_v1_models_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/status": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Status",
+        "description": "Which mission files are present and whether results exist. Works without a model bundle.",
+        "operationId": "status_v1_population_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/run": {
+      "post": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Run Analysis",
+        "description": "Queues the full analysis on the configured data folder (offline, typically under a minute).",
+        "operationId": "run_analysis_v1_population_run_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RunIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/summary": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Summary",
+        "operationId": "summary_v1_population_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/regions": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Regions",
+        "description": "Raw versus corrected occupancy per region and wave, with 90% intervals and a verdict.",
+        "operationId": "regions_v1_population_regions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Trend"
+                  },
+                  "type": "array",
+                  "title": "Response Regions V1 Population Regions Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/species-trends": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Species Trends",
+        "operationId": "species_trends_v1_population_species_trends_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "CENTRAL, NORTH, SOUTH or ALL",
+              "title": "Region"
+            },
+            "description": "CENTRAL, NORTH, SOUTH or ALL"
+          },
+          {
+            "name": "verdict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "genuine",
+                    "misleading",
+                    "hidden",
+                    "no clear change"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verdict"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeciesTrend"
+                  },
+                  "title": "Response Species Trends V1 Population Species Trends Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/presence": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Presence",
+        "description": "P(present) for every site, species and wave (CAL: out-of-fold; BLIND: fitted on CAL only), with P(loss) and raw detections.",
+        "operationId": "presence_v1_population_presence_get",
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site Id"
+            }
+          },
+          {
+            "name": "species_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Species Id"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "CAL",
+                    "BLIND"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresencePage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/sites/{site_id}": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Site",
+        "operationId": "site_v1_population_sites__site_id__get",
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Site Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Open"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/verification-plan": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Verification Plan",
+        "description": "Stored plan, or an exact re-optimisation for another budget or regional minimum (milliseconds).",
+        "operationId": "verification_plan_v1_population_verification_plan_get",
+        "parameters": [
+          {
+            "name": "budget",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1000,
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Budget"
+            }
+          },
+          {
+            "name": "min_per_region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 50,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Per Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/region-priorities": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Region Priorities",
+        "operationId": "region_priorities_v1_population_region_priorities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Region Priorities V1 Population Region Priorities Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/validation": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Validation",
+        "description": "Out-of-fold accuracy on CAL sites for the full model, raw detections and each correction removed in turn.",
+        "operationId": "validation_v1_population_validation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Validation V1 Population Validation Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/diagnostics": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Diagnostics",
+        "description": "Modelled detection and false-alarm rates and effort, by region and wave and by firmware and modality.",
+        "operationId": "diagnostics_v1_population_diagnostics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Diagnostics V1 Population Diagnostics Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/data-quality": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Data Quality",
+        "description": "Every data problem found during cleaning and how it was handled.",
+        "operationId": "data_quality_v1_population_data_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Data Quality V1 Population Data Quality Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/report": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Report",
+        "operationId": "report_v1_population_report_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/population/chart": {
+      "get": {
+        "tags": [
+          "population"
+        ],
+        "summary": "Chart",
+        "description": "Raw versus corrected regional trends (PNG).",
+        "operationId": "chart_v1_population_chart_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Association": {
+        "type": "string",
+        "enum": [
+          "verified_event",
+          "spatiotemporal",
+          "unverified"
+        ],
+        "title": "Association",
+        "description": "How the audio and images are known to belong together."
+      },
+      "AttributionOut": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "grid": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Grid"
+          },
+          "grid_size": {
+            "type": "integer",
+            "title": "Grid Size"
+          },
+          "crop_size": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Crop Size"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "png_url": {
+            "type": "string",
+            "title": "Png Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "species_id",
+          "grid",
+          "grid_size",
+          "crop_size",
+          "method",
+          "png_url"
+        ],
+        "title": "AttributionOut"
+      },
+      "Body_create_observation_v1_observations_post": {
+        "properties": {
+          "audio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio",
+            "description": "WAV, FLAC, MP3 or OGG"
+          },
+          "images": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "binary",
+                  "contentMediaType": "application/octet-stream"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Images",
+            "description": "JPG or PNG"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata",
+            "description": "JSON object; see the EnvironmentIn schema",
+            "examples": [
+              "{\"latitude\": 11.41, \"longitude\": 76.7, \"timestamp\": \"2026-12-19T06:10:00+05:30\"}"
+            ]
+          },
+          "association": {
+            "$ref": "#/components/schemas/Association",
+            "description": "how the audio and images are known to belong together",
+            "default": "unverified"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id",
+            "description": "shared by recordings of one event"
+          }
+        },
+        "type": "object",
+        "title": "Body_create_observation_v1_observations_post"
+      },
+      "ClusterDetail": {
+        "properties": {
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Modality"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "training",
+              "observations"
+            ],
+            "title": "Origin"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "independent_events": {
+            "type": "integer",
+            "title": "Independent Events"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "distinct_dates": {
+            "type": "integer",
+            "title": "Distinct Dates"
+          },
+          "first_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Seen"
+          },
+          "last_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen"
+          },
+          "mean_novelty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Novelty"
+          },
+          "mean_quality": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Quality"
+          },
+          "mean_noise": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Noise"
+          },
+          "closest_species_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Id"
+          },
+          "closest_species_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Name"
+          },
+          "artefact_risk": {
+            "type": "string",
+            "title": "Artefact Risk"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/ClusterMember"
+            },
+            "type": "array",
+            "title": "Members"
+          },
+          "reference_members": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reference Members",
+            "description": "training-set media that formed a shipped cluster"
+          },
+          "representative_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Representative Ids"
+          },
+          "medoid_id": {
+            "type": "string",
+            "title": "Medoid Id"
+          },
+          "habitats": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Habitats"
+          },
+          "projection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projection"
+          },
+          "linked_clusters": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Linked Clusters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "modality",
+          "origin",
+          "size",
+          "independent_events",
+          "locations",
+          "distinct_dates",
+          "first_seen",
+          "last_seen",
+          "mean_novelty",
+          "mean_quality",
+          "mean_noise",
+          "closest_species_id",
+          "closest_species_name",
+          "artefact_risk",
+          "status",
+          "members",
+          "reference_members",
+          "representative_ids",
+          "medoid_id",
+          "habitats",
+          "projection",
+          "linked_clusters"
+        ],
+        "title": "ClusterDetail"
+      },
+      "ClusterMember": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "observation_id": {
+            "type": "string",
+            "title": "Observation Id"
+          },
+          "media_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Id"
+          },
+          "distance": {
+            "type": "number",
+            "title": "Distance"
+          },
+          "novelty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Novelty"
+          },
+          "quality": {
+            "type": "number",
+            "title": "Quality"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "observation_id",
+          "media_id",
+          "distance",
+          "novelty",
+          "quality",
+          "x",
+          "y"
+        ],
+        "title": "ClusterMember"
+      },
+      "ClusterOut": {
+        "properties": {
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Modality"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "training",
+              "observations"
+            ],
+            "title": "Origin"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "independent_events": {
+            "type": "integer",
+            "title": "Independent Events"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "distinct_dates": {
+            "type": "integer",
+            "title": "Distinct Dates"
+          },
+          "first_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Seen"
+          },
+          "last_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen"
+          },
+          "mean_novelty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Novelty"
+          },
+          "mean_quality": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Quality"
+          },
+          "mean_noise": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Noise"
+          },
+          "closest_species_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Id"
+          },
+          "closest_species_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Name"
+          },
+          "artefact_risk": {
+            "type": "string",
+            "title": "Artefact Risk"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "modality",
+          "origin",
+          "size",
+          "independent_events",
+          "locations",
+          "distinct_dates",
+          "first_seen",
+          "last_seen",
+          "mean_novelty",
+          "mean_quality",
+          "mean_noise",
+          "closest_species_id",
+          "closest_species_name",
+          "artefact_risk",
+          "status"
+        ],
+        "title": "ClusterOut"
+      },
+      "ClusterPage": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ClusterOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "limit",
+          "offset",
+          "items"
+        ],
+        "title": "ClusterPage"
+      },
+      "DecisionOut": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Modality"
+          },
+          "media_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Id"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "KNOWN_SPECIES",
+              "POTENTIALLY_UNKNOWN",
+              "ENVIRONMENTAL_NOISE",
+              "AMBIGUOUS"
+            ],
+            "title": "Decision"
+          },
+          "species_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species Id",
+            "description": "set only for KNOWN_SPECIES"
+          },
+          "species_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species Name"
+          },
+          "closest_species_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Id"
+          },
+          "closest_species_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Name"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "uncertainty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty"
+          },
+          "novelty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Novelty"
+          },
+          "novelty_components": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Novelty Components"
+          },
+          "biological_presence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Biological Presence"
+          },
+          "noise_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noise Score"
+          },
+          "quality": {
+            "type": "number",
+            "title": "Quality"
+          },
+          "top_species": {
+            "items": {
+              "$ref": "#/components/schemas/SpeciesScore"
+            },
+            "type": "array",
+            "title": "Top Species"
+          },
+          "nearest_references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array",
+            "title": "Nearest References"
+          },
+          "bounding_box": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bounding Box",
+            "description": "[x, y, width, height], normalised to 0-1"
+          },
+          "detector_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detector Confidence"
+          },
+          "intervals": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intervals",
+            "description": "[start, end] in seconds"
+          },
+          "ecology": {
+            "$ref": "#/components/schemas/Ecology"
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriorityOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "modality",
+          "media_id",
+          "decision",
+          "species_id",
+          "species_name",
+          "closest_species_id",
+          "closest_species_name",
+          "confidence",
+          "uncertainty",
+          "novelty",
+          "novelty_components",
+          "biological_presence",
+          "noise_score",
+          "quality",
+          "top_species",
+          "nearest_references",
+          "ecology",
+          "cluster_id",
+          "priority",
+          "explanation"
+        ],
+        "title": "DecisionOut",
+        "description": "One animal region or one group of sounds."
+      },
+      "DistributionItem": {
+        "properties": {
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "scientific_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scientific Name"
+          },
+          "subjects": {
+            "type": "integer",
+            "title": "Subjects"
+          },
+          "independent_events": {
+            "type": "integer",
+            "title": "Independent Events"
+          },
+          "by_modality": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Modality"
+          },
+          "by_month": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Month"
+          },
+          "by_habitat": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Habitat"
+          },
+          "mean_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "species_id",
+          "scientific_name",
+          "subjects",
+          "independent_events",
+          "by_modality",
+          "by_month",
+          "by_habitat",
+          "mean_confidence"
+        ],
+        "title": "DistributionItem"
+      },
+      "Ecology": {
+        "properties": {
+          "species_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species Id"
+          },
+          "plausibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plausibility"
+          },
+          "ecological_unusualness": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ecological Unusualness"
+          },
+          "habitat_compatibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Habitat Compatibility"
+          },
+          "geographic_plausibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geographic Plausibility"
+          },
+          "seasonal_plausibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seasonal Plausibility"
+          },
+          "elevation_plausibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elevation Plausibility"
+          },
+          "temperature_plausibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Plausibility"
+          },
+          "humidity_plausibility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Plausibility"
+          },
+          "model_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Probability"
+          },
+          "n_occurrences": {
+            "type": "integer",
+            "title": "N Occurrences"
+          },
+          "supporting_references": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Supporting References"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "shap": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shap",
+            "description": "TreeSHAP contributions of the ecological model, when one was trained"
+          }
+        },
+        "type": "object",
+        "required": [
+          "species_id",
+          "plausibility",
+          "ecological_unusualness",
+          "habitat_compatibility",
+          "geographic_plausibility",
+          "seasonal_plausibility",
+          "elevation_plausibility",
+          "temperature_plausibility",
+          "humidity_plausibility",
+          "model_probability",
+          "n_occurrences",
+          "supporting_references",
+          "flags",
+          "missing"
+        ],
+        "title": "Ecology"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "Explanation": {
+        "properties": {
+          "headline": {
+            "type": "string",
+            "title": "Headline"
+          },
+          "decision_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Reasons"
+          },
+          "supporting_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Evidence"
+          },
+          "contrary_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contrary Evidence"
+          },
+          "missing_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Evidence"
+          },
+          "caution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Caution"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          }
+        },
+        "type": "object",
+        "required": [
+          "headline",
+          "decision_reasons",
+          "supporting_evidence",
+          "contrary_evidence",
+          "missing_evidence",
+          "method"
+        ],
+        "title": "Explanation"
+      },
+      "FusionOut": {
+        "properties": {
+          "applied": {
+            "type": "boolean",
+            "title": "Applied"
+          },
+          "association": {
+            "type": "string",
+            "title": "Association"
+          },
+          "association_reliability": {
+            "type": "number",
+            "title": "Association Reliability"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          },
+          "fused_species": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Fused Species"
+          },
+          "conflicts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "corroborated_species": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Corroborated Species"
+          },
+          "missing_modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Modalities"
+          },
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          },
+          "validated_on_paired_data": {
+            "type": "boolean",
+            "title": "Validated On Paired Data"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applied",
+          "association",
+          "association_reliability",
+          "weights",
+          "fused_species",
+          "conflicts",
+          "corroborated_species",
+          "missing_modalities",
+          "strategy",
+          "validated_on_paired_data",
+          "reason"
+        ],
+        "title": "FusionOut"
+      },
+      "GeoOut": {
+        "properties": {
+          "coordinate_decimals": {
+            "type": "integer",
+            "title": "Coordinate Decimals"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/GeoPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "coordinate_decimals",
+          "points"
+        ],
+        "title": "GeoOut"
+      },
+      "GeoPoint": {
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "title": "Observation Id"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "KNOWN_SPECIES",
+                  "POTENTIALLY_UNKNOWN",
+                  "ENVIRONMENTAL_NOISE",
+                  "AMBIGUOUS"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "species": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Species"
+          },
+          "max_priority": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Priority"
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "observation_id",
+          "latitude",
+          "longitude",
+          "decision",
+          "species",
+          "max_priority",
+          "recorded_at"
+        ],
+        "title": "GeoPoint"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthOut"
+      },
+      "InvestigationOut": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "observation_id": {
+            "type": "string",
+            "title": "Observation Id"
+          },
+          "modality": {
+            "type": "string",
+            "title": "Modality"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "KNOWN_SPECIES",
+              "POTENTIALLY_UNKNOWN",
+              "ENVIRONMENTAL_NOISE",
+              "AMBIGUOUS"
+            ],
+            "title": "Decision"
+          },
+          "closest_species_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closest Species Name"
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/PriorityOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "observation_id",
+          "modality",
+          "decision",
+          "closest_species_name",
+          "cluster_id",
+          "created_at",
+          "reviewed",
+          "priority"
+        ],
+        "title": "InvestigationOut"
+      },
+      "InvestigationPage": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InvestigationOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "limit",
+          "offset",
+          "items"
+        ],
+        "title": "InvestigationPage"
+      },
+      "JobOut": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "observation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "kind",
+          "observation_id",
+          "status",
+          "error",
+          "result",
+          "attempts",
+          "created_at",
+          "started_at",
+          "finished_at"
+        ],
+        "title": "JobOut"
+      },
+      "MediaOut": {
+        "properties": {
+          "media_id": {
+            "type": "string",
+            "title": "Media Id"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Modality"
+          },
+          "original_name": {
+            "type": "string",
+            "title": "Original Name"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "duplicate_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Of"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "spectrogram_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spectrogram Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "media_id",
+          "modality",
+          "original_name",
+          "size_bytes",
+          "duplicate_of",
+          "url",
+          "spectrogram_url"
+        ],
+        "title": "MediaOut"
+      },
+      "ModelOut": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "created": {
+            "type": "string",
+            "title": "Created"
+          },
+          "synthetic_fixture": {
+            "type": "boolean",
+            "title": "Synthetic Fixture"
+          },
+          "audio_encoder": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Encoder"
+          },
+          "visual_encoder": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visual Encoder"
+          },
+          "detector": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detector"
+          },
+          "species_count": {
+            "type": "integer",
+            "title": "Species Count"
+          },
+          "species": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Species"
+          },
+          "thresholds": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Thresholds"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "load_seconds": {
+            "type": "number",
+            "title": "Load Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_version",
+          "created",
+          "synthetic_fixture",
+          "audio_encoder",
+          "visual_encoder",
+          "detector",
+          "species_count",
+          "species",
+          "thresholds",
+          "limitations",
+          "load_seconds"
+        ],
+        "title": "ModelOut"
+      },
+      "ObservationAccepted": {
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "title": "Observation Id"
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "duplicate_media": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Duplicate Media",
+            "description": "names of uploaded files that were already in the database",
+            "default": []
+          },
+          "links": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Links"
+          }
+        },
+        "type": "object",
+        "required": [
+          "observation_id",
+          "job_id",
+          "status",
+          "model_version",
+          "links"
+        ],
+        "title": "ObservationAccepted"
+      },
+      "ObservationOut": {
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "title": "Observation Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "media": {
+            "items": {
+              "$ref": "#/components/schemas/MediaOut"
+            },
+            "type": "array",
+            "title": "Media"
+          },
+          "environment": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Environment"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "KNOWN_SPECIES",
+                  "POTENTIALLY_UNKNOWN",
+                  "ENVIRONMENTAL_NOISE",
+                  "AMBIGUOUS"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision",
+            "description": "most actionable decision; see `decisions` for every subject"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionOut"
+            },
+            "type": "array",
+            "title": "Decisions",
+            "default": []
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio"
+          },
+          "images": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Images",
+            "default": []
+          },
+          "fusion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FusionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "latency_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Seconds"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewOut"
+            },
+            "type": "array",
+            "title": "Reviews",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "observation_id",
+          "event_id",
+          "status",
+          "model_version",
+          "created_at",
+          "media",
+          "environment"
+        ],
+        "title": "ObservationOut"
+      },
+      "Open": {
+        "properties": {},
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Open"
+      },
+      "Plan": {
+        "properties": {
+          "budget": {
+            "type": "number",
+            "title": "Budget"
+          },
+          "min_sites_per_region": {
+            "type": "integer",
+            "title": "Min Sites Per Region"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost"
+          },
+          "value_share": {
+            "type": "number",
+            "title": "Value Share"
+          },
+          "greedy_value_share": {
+            "type": "number",
+            "title": "Greedy Value Share"
+          },
+          "sites_per_region": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Sites Per Region"
+          },
+          "objective": {
+            "type": "string",
+            "title": "Objective"
+          },
+          "sites": {
+            "items": {
+              "$ref": "#/components/schemas/PlanSite"
+            },
+            "type": "array",
+            "title": "Sites"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "budget",
+          "min_sites_per_region",
+          "cost",
+          "value_share",
+          "greedy_value_share",
+          "sites_per_region",
+          "objective",
+          "sites"
+        ],
+        "title": "Plan"
+      },
+      "PlanSite": {
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "title": "Site Id"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "audit_cost": {
+            "type": "number",
+            "title": "Audit Cost"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "likely_losses": {
+            "type": "integer",
+            "title": "Likely Losses"
+          },
+          "top_species": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Top Species"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "site_id",
+          "region",
+          "audit_cost",
+          "value",
+          "likely_losses",
+          "top_species"
+        ],
+        "title": "PlanSite"
+      },
+      "PresencePage": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "limit",
+          "offset",
+          "items"
+        ],
+        "title": "PresencePage"
+      },
+      "PriorityOut": {
+        "properties": {
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "band": {
+            "type": "string",
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "title": "Band"
+          },
+          "components": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Components"
+          },
+          "missing_components": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Components"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "band",
+          "components",
+          "missing_components",
+          "note"
+        ],
+        "title": "PriorityOut"
+      },
+      "ReadyOut": {
+        "properties": {
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "database": {
+            "type": "boolean",
+            "title": "Database"
+          },
+          "model": {
+            "type": "boolean",
+            "title": "Model"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ready",
+          "database",
+          "model"
+        ],
+        "title": "ReadyOut"
+      },
+      "Reference": {
+        "properties": {
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "reference_id": {
+            "type": "string",
+            "title": "Reference Id"
+          },
+          "cosine_distance": {
+            "type": "number",
+            "title": "Cosine Distance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "species_id",
+          "reference_id",
+          "cosine_distance"
+        ],
+        "title": "Reference"
+      },
+      "ReviewIn": {
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Reviewer"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "confirmed_known",
+              "corrected_species",
+              "warrants_investigation",
+              "noise",
+              "inconclusive"
+            ],
+            "title": "Verdict"
+          },
+          "unit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Id"
+          },
+          "scientific_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scientific Name"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reviewer",
+          "verdict"
+        ],
+        "title": "ReviewIn"
+      },
+      "ReviewOut": {
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "title": "Review Id"
+          },
+          "unit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Id"
+          },
+          "reviewer": {
+            "type": "string",
+            "title": "Reviewer"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "scientific_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scientific Name"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "review_id",
+          "unit_id",
+          "reviewer",
+          "verdict",
+          "scientific_name",
+          "comment",
+          "created_at"
+        ],
+        "title": "ReviewOut"
+      },
+      "RunIn": {
+        "properties": {
+          "bootstrap": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 500.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bootstrap",
+            "description": "refits for parameter uncertainty"
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget",
+            "description": "field-verification budget in resource units"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RunIn"
+      },
+      "SpeciesOut": {
+        "properties": {
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "scientific_name": {
+            "type": "string",
+            "title": "Scientific Name"
+          },
+          "taxonomy": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taxonomy"
+          },
+          "modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modalities"
+          },
+          "accepted_observations": {
+            "type": "integer",
+            "title": "Accepted Observations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "species_id",
+          "scientific_name",
+          "taxonomy",
+          "modalities",
+          "accepted_observations"
+        ],
+        "title": "SpeciesOut"
+      },
+      "SpeciesPage": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SpeciesOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "limit",
+          "offset",
+          "items"
+        ],
+        "title": "SpeciesPage"
+      },
+      "SpeciesScore": {
+        "properties": {
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "scientific_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scientific Name"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "species_id",
+          "confidence"
+        ],
+        "title": "SpeciesScore"
+      },
+      "SpeciesTrend": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "raw_change": {
+            "type": "number",
+            "title": "Raw Change"
+          },
+          "corrected_change": {
+            "type": "number",
+            "title": "Corrected Change"
+          },
+          "corrected_change_ci90": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Corrected Change Ci90"
+          },
+          "p_decline": {
+            "type": "number",
+            "title": "P Decline"
+          },
+          "p_increase": {
+            "type": "number",
+            "title": "P Increase"
+          },
+          "bias": {
+            "type": "number",
+            "title": "Bias"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "expected_losses": {
+            "type": "number",
+            "title": "Expected Losses"
+          },
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "guild": {
+            "type": "string",
+            "title": "Guild"
+          },
+          "conservation_weight": {
+            "type": "integer",
+            "title": "Conservation Weight"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "region",
+          "raw_change",
+          "corrected_change",
+          "corrected_change_ci90",
+          "p_decline",
+          "p_increase",
+          "bias",
+          "verdict",
+          "expected_losses",
+          "species_id",
+          "guild",
+          "conservation_weight"
+        ],
+        "title": "SpeciesTrend"
+      },
+      "Status": {
+        "properties": {
+          "data_dir": {
+            "type": "string",
+            "title": "Data Dir"
+          },
+          "data_files_present": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Data Files Present"
+          },
+          "results_available": {
+            "type": "boolean",
+            "title": "Results Available"
+          },
+          "created": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "data_dir",
+          "data_files_present",
+          "results_available"
+        ],
+        "title": "Status"
+      },
+      "Summary": {
+        "properties": {
+          "created": {
+            "type": "string",
+            "title": "Created"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "validation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Validation"
+          },
+          "regional_trends": {
+            "items": {
+              "$ref": "#/components/schemas/Trend"
+            },
+            "type": "array",
+            "title": "Regional Trends"
+          },
+          "region_priorities": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Region Priorities"
+          },
+          "verification_plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "created",
+          "data",
+          "validation",
+          "regional_trends",
+          "region_priorities",
+          "verification_plan",
+          "notes"
+        ],
+        "title": "Summary"
+      },
+      "SummaryOut": {
+        "properties": {
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Status"
+          },
+          "subjects_by_decision": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Subjects By Decision"
+          },
+          "distinct_known_species": {
+            "type": "integer",
+            "title": "Distinct Known Species"
+          },
+          "unfamiliar_candidates": {
+            "type": "integer",
+            "title": "Unfamiliar Candidates"
+          },
+          "clusters": {
+            "type": "integer",
+            "title": "Clusters"
+          },
+          "priority_bands": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Priority Bands"
+          },
+          "mean_confidence_known": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Confidence Known"
+          },
+          "mean_quality": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Quality"
+          },
+          "reviews": {
+            "type": "integer",
+            "title": "Reviews"
+          },
+          "observations_per_month": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Observations Per Month"
+          }
+        },
+        "type": "object",
+        "required": [
+          "observations",
+          "by_status",
+          "subjects_by_decision",
+          "distinct_known_species",
+          "unfamiliar_candidates",
+          "clusters",
+          "priority_bands",
+          "mean_confidence_known",
+          "mean_quality",
+          "reviews",
+          "observations_per_month"
+        ],
+        "title": "SummaryOut"
+      },
+      "Trend": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "raw_change": {
+            "type": "number",
+            "title": "Raw Change"
+          },
+          "corrected_change": {
+            "type": "number",
+            "title": "Corrected Change"
+          },
+          "corrected_change_ci90": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Corrected Change Ci90"
+          },
+          "p_decline": {
+            "type": "number",
+            "title": "P Decline"
+          },
+          "p_increase": {
+            "type": "number",
+            "title": "P Increase"
+          },
+          "bias": {
+            "type": "number",
+            "title": "Bias"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "expected_losses": {
+            "type": "number",
+            "title": "Expected Losses"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "region",
+          "raw_change",
+          "corrected_change",
+          "corrected_change_ci90",
+          "p_decline",
+          "p_increase",
+          "bias",
+          "verdict",
+          "expected_losses"
+        ],
+        "title": "Trend"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

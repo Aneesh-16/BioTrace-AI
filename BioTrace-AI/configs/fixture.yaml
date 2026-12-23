@@ -1,0 +1,11 @@
+extends: lightweight.yaml
+# SOFTWARE SMOKE TEST ONLY - synthetic media, not biodiversity evidence.
+paths:
+  datasets: datasets/fixture
+  manifest: datasets/fixture/manifests/validated_manifest.parquet
+  occurrences: datasets/fixture/manifests/occurrences.parquet
+  embeddings: embeddings/fixture
+  checkpoints: checkpoints/fixture
+  outputs: outputs/fixture
+splits: {min_groups_per_known_species: 3}
+evaluation: {stress_max_samples: 10, bootstrap: 50}

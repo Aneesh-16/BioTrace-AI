@@ -1,0 +1,37 @@
+{
+  "cluster_id": "audio-5822e150d1",
+  "modality": "audio",
+  "origin": "training",
+  "size": 5,
+  "independent_events": 5,
+  "locations": 3,
+  "distinct_dates": 5,
+  "first_seen": "2025-06-03",
+  "last_seen": "2025-06-10",
+  "mean_novelty": 0.9918,
+  "mean_quality": 1.0,
+  "mean_noise": 0.9359,
+  "closest_species_id": "local:synthetica_delta",
+  "closest_species_name": "Synthetica delta",
+  "artefact_risk": "moderate",
+  "status": "candidate pattern requiring expert review",
+  "members": [],
+  "reference_members": [
+    "u_2#0",
+    "u_3#0",
+    "u_4#0",
+    "u_8#0",
+    "u_9#0"
+  ],
+  "representative_ids": [
+    "u_3#0",
+    "u_4#0",
+    "u_8#0",
+    "u_9#0",
+    "u_2#0"
+  ],
+  "medoid_id": "u_3#0",
+  "habitats": {},
+  "projection": null,
+  "linked_clusters": []
+}

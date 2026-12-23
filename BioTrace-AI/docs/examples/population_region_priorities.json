@@ -1,0 +1,26 @@
+[
+ {
+  "region": "CENTRAL",
+  "expected_weighted_losses": 142.84765283049097,
+  "weighted_uncertainty": 32.82332947383331,
+  "likely_losses": 57,
+  "uncertain_cells": 38,
+  "priority_rank": 1
+ },
+ {
+  "region": "NORTH",
+  "expected_weighted_losses": 110.75089306694312,
+  "weighted_uncertainty": 35.47349306461244,
+  "likely_losses": 40,
+  "uncertain_cells": 36,
+  "priority_rank": 2
+ },
+ {
+  "region": "SOUTH",
+  "expected_weighted_losses": 104.64767948306395,
+  "weighted_uncertainty": 23.948159091235752,
+  "likely_losses": 41,
+  "uncertain_cells": 28,
+  "priority_rank": 3
+ }
+]

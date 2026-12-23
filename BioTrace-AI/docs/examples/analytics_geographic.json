@@ -1,0 +1,35 @@
+{
+  "coordinate_decimals": 2,
+  "points": [
+    {
+      "observation_id": "28d5ece37ced4f0fb9a218a8eb423ae5",
+      "latitude": 11.41,
+      "longitude": 76.7,
+      "decision": "POTENTIALLY_UNKNOWN",
+      "species": [],
+      "max_priority": 60.64,
+      "recorded_at": "2025-06-10T05:30:00+05:30"
+    },
+    {
+      "observation_id": "a7fb838ef39d412792daf050ee730626",
+      "latitude": 11.41,
+      "longitude": 76.7,
+      "decision": "ENVIRONMENTAL_NOISE",
+      "species": [],
+      "max_priority": null,
+      "recorded_at": "2025-06-10T05:30:00+05:30"
+    },
+    {
+      "observation_id": "fdde0b23c74a453f9e0d254b730472c4",
+      "latitude": 11.41,
+      "longitude": 76.7,
+      "decision": "KNOWN_SPECIES",
+      "species": [
+        "Synthetica alpha",
+        "Synthetica beta"
+      ],
+      "max_priority": 35.18,
+      "recorded_at": "2025-06-10T05:30:00+05:30"
+    }
+  ]
+}

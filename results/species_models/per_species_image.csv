@@ -1,0 +1,25 @@
+species_id,scientific_name,common_name,test_files,train_files,f1,precision,recall
+gbif:2434317,Cuon alpinus,Dhole,14,60,1.0,1.0,1.0
+gbif:2437246,Funambulus palmarum,Indian palm squirrel,15,60,1.0,1.0,1.0
+gbif:2437565,Ratufa indica,Indian giant squirrel,15,60,1.0,1.0,1.0
+gbif:2441025,Bos frontalis,Gaur,15,59,1.0,1.0,1.0
+gbif:2476012,Buceros bicornis,Great hornbill,15,60,1.0,1.0,1.0
+gbif:2482499,Corvus splendens,House crow,14,61,1.0,1.0,1.0
+gbif:2486151,Pycnonotus jocosus,Red-whiskered bulbul,13,57,1.0,1.0,1.0
+gbif:2492680,Copsychus saularis,Oriental magpie-robin,15,60,1.0,1.0,1.0
+gbif:2493028,Orthotomus sutorius,Common tailorbird,16,64,1.0,1.0,1.0
+gbif:2493969,Dicrurus paradiseus,Greater racket-tailed drongo,15,59,1.0,1.0,1.0
+gbif:5228328,Halcyon smyrnensis,White-throated kingfisher,15,58,1.0,1.0,1.0
+gbif:7705930,Sus scrofa,Wild boar,15,59,1.0,1.0,1.0
+gbif:7796884,Psilopogon viridis,White-cheeked barbet,12,62,1.0,1.0,1.0
+gbif:8157718,Psilopogon malabaricus,Malabar barbet,14,60,1.0,1.0,1.0
+gbif:5789039,Myophonus horsfieldii,Malabar whistling thrush,15,60,0.968,0.938,1.0
+gbif:2436612,Macaca radiata,Bonnet macaque,15,60,0.966,1.0,0.933
+gbif:2473696,Galloperdix spadicea,Red spurfowl,14,60,0.966,0.933,1.0
+gbif:5232005,Centropus sinensis,Greater coucal,15,58,0.966,1.0,0.933
+gbif:2440934,Axis axis,Chital,14,56,0.963,1.0,0.929
+gbif:5227765,Gallus sonneratii,Grey junglefowl,11,60,0.952,1.0,0.909
+gbif:2489005,Acridotheres tristis,Common myna,13,63,0.929,0.867,1.0
+gbif:2489006,Acridotheres fuscus,Jungle myna,15,60,0.929,1.0,0.867
+gbif:5219461,Elephas maximus,Asian elephant,15,60,0.929,1.0,0.867
+gbif:5219436,Panthera pardus,Leopard,14,60,0.875,0.778,1.0

@@ -1,0 +1,33 @@
+{
+ "data_dir": "/home/claude/BioTrace-AI/datasets/ghost_population",
+ "data_files_present": {
+  "species": true,
+  "sites": true,
+  "surveys": true,
+  "detector_outputs": true,
+  "habitat_by_wave": true,
+  "reference_occupancy": true
+ },
+ "results_available": true,
+ "created": "2026-12-23T07:59:20+00:00",
+ "seconds": 63.9,
+ "data": {
+  "sites": 120,
+  "cal_sites": 60,
+  "blind_sites": 60,
+  "species": 10,
+  "waves": [
+   "W0",
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "surveys": 5760,
+  "detector_rows": 57600,
+  "regions": [
+   "CENTRAL",
+   "NORTH",
+   "SOUTH"
+  ]
+ }
+}

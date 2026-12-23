@@ -1,0 +1,3 @@
+extends: base.yaml
+# Uses pretrained encoders when their weights are in pretrained_weights/.
+# For a machine without weights use lightweight.yaml, a different and clearly named configuration.

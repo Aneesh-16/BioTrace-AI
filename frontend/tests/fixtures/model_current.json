@@ -1,0 +1,74 @@
+{
+  "model_version": "3c9ef06406a8",
+  "created": "2026-12-19T13:35:59+00:00",
+  "synthetic_fixture": true,
+  "audio_encoder": {
+    "name": "handcrafted-audio-v1",
+    "dim": 266,
+    "sample_rate": 32000,
+    "checksum": null,
+    "mel": {
+      "n_fft": 1024,
+      "hop": 320,
+      "n_mels": 64
+    }
+  },
+  "visual_encoder": {
+    "name": "handcrafted-visual-v1",
+    "dim": 840,
+    "checksum": null
+  },
+  "detector": {
+    "name": "full_frame"
+  },
+  "species_count": 10,
+  "species": {
+    "audio": [
+      "local:synthetica_alpha",
+      "local:synthetica_beta",
+      "local:synthetica_delta",
+      "local:synthetica_epsilon",
+      "local:synthetica_eta",
+      "local:synthetica_kappa",
+      "local:synthetica_theta",
+      "local:synthetica_zeta"
+    ],
+    "image": [
+      "local:synthetica_alpha",
+      "local:synthetica_beta",
+      "local:synthetica_delta",
+      "local:synthetica_epsilon",
+      "local:synthetica_eta",
+      "local:synthetica_kappa",
+      "local:synthetica_theta",
+      "local:synthetica_zeta"
+    ]
+  },
+  "thresholds": {
+    "audio": {
+      "accept_confidence": 0.3,
+      "min_presence": 0.5,
+      "min_quality": 0.25,
+      "min_noise": 0.5,
+      "conflict_confidence": 0.9,
+      "known_max": 0.6371914450229921,
+      "unknown_min": 0.8750067940429481,
+      "basis": "24 known and 14 withheld-species development samples"
+    },
+    "image": {
+      "accept_confidence": 0.28,
+      "min_presence": 0.5,
+      "min_quality": 0.25,
+      "min_noise": 0.5,
+      "conflict_confidence": 0.9,
+      "known_max": 0.2949152333933851,
+      "unknown_min": 0.6961724177366219,
+      "basis": "24 known and 14 withheld-species development samples"
+    }
+  },
+  "limitations": [
+    "Animal detector not active: the whole frame was classified as one region, so individual animals cannot be separated or counted and background may influence the result.",
+    "This bundle was trained on a synthetic software fixture; its outputs have no biological meaning."
+  ],
+  "load_seconds": 0.09
+}

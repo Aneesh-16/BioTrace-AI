@@ -1,0 +1,26 @@
+[project]
+name = "biotrace-ai"
+version = "1.0.0"
+description = "Multimodal open-set biodiversity intelligence and unfamiliar-pattern discovery"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["common*", "backend*", "data_collection*", "data_validation*", "preprocessing*", "intelligence*", "training*", "scripts*", "population*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 190
+extend-exclude = ["intelligence/third_party", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["B008", "B905"]

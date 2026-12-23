@@ -1,0 +1,276 @@
+{
+  "observation_id": "28d5ece37ced4f0fb9a218a8eb423ae5",
+  "event_id": "28d5ece37ced4f0fb9a218a8eb423ae5",
+  "status": "completed",
+  "error": null,
+  "model_version": "3c9ef06406a8",
+  "created_at": "2026-12-19T13:36:01.410040Z",
+  "media": [
+    {
+      "media_id": "432e59a4146749fa8532c736de0d4458",
+      "modality": "audio",
+      "original_name": "u_0.wav",
+      "size_bytes": 176444,
+      "duplicate_of": null,
+      "url": "/v1/media/432e59a4146749fa8532c736de0d4458",
+      "spectrogram_url": "/v1/media/432e59a4146749fa8532c736de0d4458/spectrogram"
+    }
+  ],
+  "environment": {
+    "timestamp": "2025-06-10T05:30:00+05:30",
+    "site_id": "demo-site",
+    "sensor_id": null,
+    "latitude": 11.41,
+    "longitude": 76.7,
+    "elevation": null,
+    "temperature": null,
+    "humidity": null,
+    "habitat": "forest",
+    "season": "monsoon"
+  },
+  "decision": "POTENTIALLY_UNKNOWN",
+  "summary": "audio: potentially unknown.",
+  "decisions": [
+    {
+      "unit_id": "d3b05bcea2274fee9039ae3b5752291d",
+      "modality": "audio",
+      "media_id": "432e59a4146749fa8532c736de0d4458",
+      "decision": "POTENTIALLY_UNKNOWN",
+      "species_id": null,
+      "species_name": null,
+      "closest_species_id": "local:synthetica_delta",
+      "closest_species_name": "Synthetica delta",
+      "confidence": 0.5256818525593876,
+      "uncertainty": 0.9486,
+      "novelty": 0.9939439777349979,
+      "novelty_components": {
+        "confidence": 0.9596,
+        "prototype": 1.0,
+        "knn": 1.0
+      },
+      "biological_presence": 0.9357566693582223,
+      "noise_score": 0.8969019162488335,
+      "quality": 1.0,
+      "top_species": [
+        {
+          "species_id": "local:synthetica_delta",
+          "scientific_name": "Synthetica delta",
+          "confidence": 0.5257
+        },
+        {
+          "species_id": "local:synthetica_alpha",
+          "scientific_name": "Synthetica alpha",
+          "confidence": 0.1271
+        },
+        {
+          "species_id": "local:synthetica_kappa",
+          "scientific_name": "Synthetica kappa",
+          "confidence": 0.1154
+        },
+        {
+          "species_id": "local:synthetica_epsilon",
+          "scientific_name": "Synthetica epsilon",
+          "confidence": 0.1135
+        },
+        {
+          "species_id": "local:synthetica_beta",
+          "scientific_name": "Synthetica beta",
+          "confidence": 0.0809
+        }
+      ],
+      "nearest_references": [
+        {
+          "species_id": "local:synthetica_delta",
+          "reference_id": "a3_12",
+          "cosine_distance": 0.8482
+        },
+        {
+          "species_id": "local:synthetica_delta",
+          "reference_id": "a3_2",
+          "cosine_distance": 0.8655
+        },
+        {
+          "species_id": "local:synthetica_delta",
+          "reference_id": "a3_1",
+          "cosine_distance": 0.8795
+        }
+      ],
+      "bounding_box": null,
+      "detector_confidence": null,
+      "intervals": [
+        [
+          0.0,
+          4.0
+        ]
+      ],
+      "ecology": {
+        "species_id": "local:synthetica_delta",
+        "plausibility": 0.8929,
+        "ecological_unusualness": 0.1071,
+        "habitat_compatibility": 1.0,
+        "geographic_plausibility": 0.7265,
+        "seasonal_plausibility": 0.98,
+        "elevation_plausibility": null,
+        "temperature_plausibility": null,
+        "humidity_plausibility": null,
+        "model_probability": null,
+        "n_occurrences": 49,
+        "supporting_references": [
+          {
+            "reference": "synthetic-occurrence-3-29",
+            "distance_km": 57.8
+          },
+          {
+            "reference": "synthetic-occurrence-3-24",
+            "distance_km": 58.7
+          },
+          {
+            "reference": "synthetic-occurrence-3-21",
+            "distance_km": 75.2
+          }
+        ],
+        "flags": [],
+        "missing": [
+          "elevation_plausibility",
+          "temperature_plausibility",
+          "humidity_plausibility"
+        ]
+      },
+      "cluster_id": null,
+      "priority": {
+        "score": 60.64,
+        "band": "High",
+        "components": {
+          "novelty": {
+            "value": 0.9939,
+            "weight": 0.35,
+            "effective_weight": 0.3889,
+            "points": 38.65
+          },
+          "recurrence": {
+            "value": 0.0,
+            "weight": 0.25,
+            "effective_weight": 0.2778,
+            "points": 0.0
+          },
+          "quality": {
+            "value": 0.9358,
+            "weight": 0.2,
+            "effective_weight": 0.2222,
+            "points": 20.79
+          },
+          "multimodal": {
+            "value": null,
+            "weight": 0.1,
+            "effective_weight": 0.0,
+            "points": 0.0
+          },
+          "ecological": {
+            "value": 0.1071,
+            "weight": 0.1,
+            "effective_weight": 0.1111,
+            "points": 1.19
+          }
+        },
+        "missing_components": [
+          "multimodal"
+        ],
+        "note": "Scientific investigation priority, not the probability that a new species was found."
+      },
+      "explanation": {
+        "headline": "Unfamiliar biological pattern: a candidate that requires expert scientific investigation.",
+        "decision_reasons": [
+          "novelty 0.99 exceeds the unfamiliar threshold 0.88",
+          "the best match (confidence 0.53) is not accepted this far from known references",
+          "biological presence is supported (0.94)"
+        ],
+        "supporting_evidence": [
+          "novelty 0.99 (known up to 0.64, unfamiliar from 0.88; confidence 0.96, prototype 1.00, knn 1.00)",
+          "closest reference species is Synthetica delta at cosine distance 0.88",
+          "biological presence score 0.94",
+          "evidence at 0.0-4.0 s",
+          "ecological plausibility 0.89 for Synthetica delta from 49 occurrence records"
+        ],
+        "contrary_evidence": [
+          "Synthetica delta has calibrated confidence 0.53 (threshold 0.30)",
+          "environmental noise score 0.90"
+        ],
+        "missing_evidence": [],
+        "caution": "This is not a claim that a new species has been discovered. Expert verification is required.",
+        "method": "deterministic template over model outputs"
+      }
+    }
+  ],
+  "audio": {
+    "quality": {
+      "quality_score": 1.0,
+      "duration_seconds": 4.0,
+      "native_sample_rate": 22050,
+      "rms_dbfs": -22.84,
+      "clipping_fraction": 0.0,
+      "silence_fraction": 0.0,
+      "contrast_db": 32.63,
+      "is_silent": false
+    },
+    "preprocessing": {
+      "version": "audio-1",
+      "native_sample_rate": 22050,
+      "target_sample_rate": 32000,
+      "high_band_energy_fraction": 0.0,
+      "high_frequency_policy": "none",
+      "time_scale": 1
+    },
+    "presence": 0.9357566693582223,
+    "noise": 0.8969019162488335,
+    "noise_labels": [
+      {
+        "label": "synthetic_wind",
+        "score": 0.8969
+      },
+      {
+        "label": "synthetic_rain",
+        "score": 0.2118
+      },
+      {
+        "label": "synthetic_engine",
+        "score": 0.0128
+      }
+    ],
+    "novelty": 0.9939439777349979,
+    "timeline": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "presence": 0.9358,
+        "noise": 0.8969,
+        "novelty": 0.9939,
+        "top_species_id": "local:synthetica_delta",
+        "confidence": 0.5257
+      }
+    ]
+  },
+  "images": [],
+  "fusion": {
+    "applied": false,
+    "association": "unverified",
+    "association_reliability": 0.0,
+    "weights": {
+      "audio": 1.0
+    },
+    "fused_species": [],
+    "conflicts": [],
+    "corroborated_species": [],
+    "missing_modalities": [
+      "image"
+    ],
+    "strategy": "quality x development reliability (heuristic)",
+    "validated_on_paired_data": true,
+    "reason": "fewer than two modalities produced species evidence"
+  },
+  "warnings": [
+    "Animal detector not active: the whole frame was classified as one region, so individual animals cannot be separated or counted and background may influence the result.",
+    "This bundle was trained on a synthetic software fixture; its outputs have no biological meaning."
+  ],
+  "latency_seconds": 0.025,
+  "reviews": []
+}

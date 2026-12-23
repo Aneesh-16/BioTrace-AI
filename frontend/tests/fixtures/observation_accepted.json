@@ -1,0 +1,11 @@
+{
+  "observation_id": "fdde0b23c74a453f9e0d254b730472c4",
+  "job_id": "ad66dcdfd176439a9d6e36d7add295eb",
+  "status": "queued",
+  "model_version": "3c9ef06406a8",
+  "duplicate_media": [],
+  "links": {
+    "observation": "/v1/observations/fdde0b23c74a453f9e0d254b730472c4",
+    "job": "/v1/jobs/ad66dcdfd176439a9d6e36d7add295eb"
+  }
+}

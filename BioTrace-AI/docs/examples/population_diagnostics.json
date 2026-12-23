@@ -1,0 +1,170 @@
+{
+ "by_region_wave": [
+  {
+   "region": "CENTRAL",
+   "wave": "W0",
+   "p_detect_if_present": 0.2839,
+   "p_false_alarm_if_absent": 0.0383,
+   "effort": 0.7474,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "region": "CENTRAL",
+   "wave": "W1",
+   "p_detect_if_present": 0.2419,
+   "p_false_alarm_if_absent": 0.0389,
+   "effort": 0.7368,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "region": "CENTRAL",
+   "wave": "W2",
+   "p_detect_if_present": 0.2354,
+   "p_false_alarm_if_absent": 0.0562,
+   "effort": 0.5842,
+   "share_firmware": {
+    "F1": 0.68,
+    "F2": 0.32
+   }
+  },
+  {
+   "region": "CENTRAL",
+   "wave": "W3",
+   "p_detect_if_present": 0.206,
+   "p_false_alarm_if_absent": 0.0566,
+   "effort": 0.5844,
+   "share_firmware": {
+    "F1": 0.663,
+    "F2": 0.337
+   }
+  },
+  {
+   "region": "NORTH",
+   "wave": "W0",
+   "p_detect_if_present": 0.2798,
+   "p_false_alarm_if_absent": 0.038,
+   "effort": 0.7392,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "region": "NORTH",
+   "wave": "W1",
+   "p_detect_if_present": 0.2495,
+   "p_false_alarm_if_absent": 0.0395,
+   "effort": 0.753,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "region": "NORTH",
+   "wave": "W2",
+   "p_detect_if_present": 0.1745,
+   "p_false_alarm_if_absent": 0.0524,
+   "effort": 0.4011,
+   "share_firmware": {
+    "F1": 0.638,
+    "F2": 0.362
+   }
+  },
+  {
+   "region": "NORTH",
+   "wave": "W3",
+   "p_detect_if_present": 0.1549,
+   "p_false_alarm_if_absent": 0.0507,
+   "effort": 0.4091,
+   "share_firmware": {
+    "F1": 0.657,
+    "F2": 0.343
+   }
+  },
+  {
+   "region": "SOUTH",
+   "wave": "W0",
+   "p_detect_if_present": 0.2875,
+   "p_false_alarm_if_absent": 0.0387,
+   "effort": 0.7551,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "region": "SOUTH",
+   "wave": "W1",
+   "p_detect_if_present": 0.2444,
+   "p_false_alarm_if_absent": 0.0405,
+   "effort": 0.7532,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "region": "SOUTH",
+   "wave": "W2",
+   "p_detect_if_present": 0.3517,
+   "p_false_alarm_if_absent": 0.0908,
+   "effort": 0.7085,
+   "share_firmware": {
+    "F2": 1.0
+   }
+  },
+  {
+   "region": "SOUTH",
+   "wave": "W3",
+   "p_detect_if_present": 0.3114,
+   "p_false_alarm_if_absent": 0.092,
+   "effort": 0.708,
+   "share_firmware": {
+    "F2": 1.0
+   }
+  }
+ ],
+ "by_firmware_modality": [
+  {
+   "firmware": "F1",
+   "modality": "audio",
+   "p_detect_if_present": 0.2816,
+   "p_false_alarm_if_absent": 0.0373,
+   "effort": 0.7042,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "firmware": "F1",
+   "modality": "camera",
+   "p_detect_if_present": 0.1964,
+   "p_false_alarm_if_absent": 0.0405,
+   "effort": 0.6499,
+   "share_firmware": {
+    "F1": 1.0
+   }
+  },
+  {
+   "firmware": "F2",
+   "modality": "audio",
+   "p_detect_if_present": 0.3092,
+   "p_false_alarm_if_absent": 0.0861,
+   "effort": 0.5671,
+   "share_firmware": {
+    "F2": 1.0
+   }
+  },
+  {
+   "firmware": "F2",
+   "modality": "camera",
+   "p_detect_if_present": 0.2764,
+   "p_false_alarm_if_absent": 0.0909,
+   "effort": 0.6857,
+   "share_firmware": {
+    "F2": 1.0
+   }
+  }
+ ]
+}

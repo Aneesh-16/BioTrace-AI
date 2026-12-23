@@ -1,0 +1,2 @@
+# PostgreSQL driver: BIOTRACE_DATABASE_URL=postgresql+psycopg2://user:password@host:5432/biotrace
+psycopg2-binary>=2.9

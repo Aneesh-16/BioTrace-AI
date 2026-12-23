@@ -1,0 +1,37 @@
+{
+  "total": 8,
+  "limit": 3,
+  "offset": 0,
+  "items": [
+    {
+      "species_id": "local:synthetica_alpha",
+      "scientific_name": "Synthetica alpha",
+      "taxonomy": null,
+      "modalities": [
+        "audio",
+        "image"
+      ],
+      "accepted_observations": 1
+    },
+    {
+      "species_id": "local:synthetica_beta",
+      "scientific_name": "Synthetica beta",
+      "taxonomy": null,
+      "modalities": [
+        "audio",
+        "image"
+      ],
+      "accepted_observations": 1
+    },
+    {
+      "species_id": "local:synthetica_delta",
+      "scientific_name": "Synthetica delta",
+      "taxonomy": null,
+      "modalities": [
+        "audio",
+        "image"
+      ],
+      "accepted_observations": 0
+    }
+  ]
+}

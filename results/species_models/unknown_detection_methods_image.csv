@@ -1,0 +1,7 @@
+method,auroc,ci95_low,ci95_high
+confidence_only,0.944,0.927,0.96
+prototype_distance,0.949,0.932,0.968
+knn_distance,0.976,0.965,0.985
+mahalanobis,0.922,0.9,0.943
+energy,0.947,0.931,0.964
+hybrid,0.968,0.957,0.981

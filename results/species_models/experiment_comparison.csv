@@ -1,0 +1,16 @@
+modality,features,model,exportable,train_seconds,val_f1_macro,val_accuracy,val_mAP,selection_score,params,selected
+audio,beats-iter3plus+perch-v2-onnx,logistic_regression,True,15.64,0.8713964318509771,0.9365079365079365,0.897004122004122,0.8842002769275497,"{""C"": 0.03}",False
+audio,beats-iter3plus+perch-v2-onnx,knn,True,1.37,0.8153140096618358,0.873015873015873,0.8427863121266218,0.8290501608942288,"{""k"": 5}",False
+audio,beats-iter3plus+perch-v2-onnx,extra_trees,False,2.77,0.8335537190082644,0.8888888888888888,0.8975589327078356,0.86555632585805,null,False
+audio,beats-iter3plus+perch-v2-onnx,linear,True,0.93,0.8198452052997509,0.8888888888888888,0.880989019330295,0.850417112315023,"{""epochs"": 19}",False
+audio,beats-iter3plus+perch-v2-onnx,mlp,True,0.69,0.8461149961149961,0.9206349206349206,0.9331011983185896,0.8896080972167928,"{""epochs"": 11}",False
+audio,beats-iter3plus+perch-v2-onnx,mlp_balanced,True,0.77,0.9100777000777001,0.9365079365079365,0.9355778060323515,0.9228277530550257,"{""epochs"": 12, ""label_smoothing"": 0.0}",True
+audio,handcrafted,logistic_regression,True,1.06,0.6772585999858728,0.7301587301587301,0.7069152501570724,0.6920869250714725,"{""C"": 0.3}",False
+image,bioclip2,logistic_regression,True,10.59,0.9800348603801717,0.98005698005698,,0.9800348603801717,"{""C"": 0.03}",True
+image,bioclip2,knn,True,0.34,0.9776674715332252,0.9772079772079773,,0.9776674715332252,"{""k"": 5}",False
+image,bioclip2,extra_trees,False,3.0,0.9772800757054094,0.9772079772079773,,0.9772800757054094,null,False
+image,bioclip2,linear,True,1.29,0.9827168527173363,0.9829059829059829,,0.9827168527173363,"{""epochs"": 11}",False
+image,bioclip2,mlp,True,1.62,0.9799074315350703,0.98005698005698,,0.9799074315350703,"{""epochs"": 11}",False
+image,bioclip2,mlp_balanced,True,0.96,0.9829890380532399,0.9829059829059829,,0.9829890380532399,"{""epochs"": 6, ""label_smoothing"": 0.1}",False
+image,bioclip2,zero_shot,True,0.43,0.971828445630481,0.9715099715099715,,0.971828445630481,"{""prompts"": ""scientific names""}",False
+image,handcrafted,logistic_regression,True,29.59,0.36396851919278905,0.3732193732193732,,0.36396851919278905,"{""C"": 0.003}",False

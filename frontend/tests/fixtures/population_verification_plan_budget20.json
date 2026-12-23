@@ -1,0 +1,255 @@
+{
+ "budget": 20.0,
+ "min_sites_per_region": 2,
+ "cost": 20.0,
+ "value_share": 0.2971620838615584,
+ "greedy_value_share": 0.29383140655068,
+ "sites_per_region": {
+  "CENTRAL": 4,
+  "NORTH": 6,
+  "SOUTH": 5
+ },
+ "objective": "conservation-weighted loss uncertainty + loss_weight x expected weighted losses",
+ "sites": [
+  {
+   "site_id": "SITE-015",
+   "region": "NORTH",
+   "audit_cost": 2.0,
+   "value": 7.5268,
+   "likely_losses": 4,
+   "top_species": [
+    "SP04",
+    "SP05",
+    "SP03"
+   ],
+   "weighted_uncertainty": 2.8993,
+   "expected_weighted_losses": 9.255,
+   "uncertain_cells": 3,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-031",
+   "region": "SOUTH",
+   "audit_cost": 2.0,
+   "value": 6.5605,
+   "likely_losses": 5,
+   "top_species": [
+    "SP07",
+    "SP05",
+    "SP08"
+   ],
+   "weighted_uncertainty": 1.3265,
+   "expected_weighted_losses": 10.4681,
+   "uncertain_cells": 2,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-062",
+   "region": "NORTH",
+   "audit_cost": 1.0,
+   "value": 6.5254,
+   "likely_losses": 3,
+   "top_species": [
+    "SP07",
+    "SP05",
+    "SP03"
+   ],
+   "weighted_uncertainty": 2.2917,
+   "expected_weighted_losses": 8.4675,
+   "uncertain_cells": 2,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-047",
+   "region": "NORTH",
+   "audit_cost": 2.0,
+   "value": 6.0354,
+   "likely_losses": 3,
+   "top_species": [
+    "SP07",
+    "SP01",
+    "SP03"
+   ],
+   "weighted_uncertainty": 2.1722,
+   "expected_weighted_losses": 7.7265,
+   "uncertain_cells": 3,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-114",
+   "region": "NORTH",
+   "audit_cost": 1.0,
+   "value": 5.8537,
+   "likely_losses": 3,
+   "top_species": [
+    "SP01",
+    "SP05",
+    "SP03"
+   ],
+   "weighted_uncertainty": 2.4101,
+   "expected_weighted_losses": 6.8871,
+   "uncertain_cells": 4,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-039",
+   "region": "NORTH",
+   "audit_cost": 2.0,
+   "value": 5.8472,
+   "likely_losses": 2,
+   "top_species": [
+    "SP01",
+    "SP03",
+    "SP08"
+   ],
+   "weighted_uncertainty": 2.5117,
+   "expected_weighted_losses": 6.6711,
+   "uncertain_cells": 2,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-041",
+   "region": "CENTRAL",
+   "audit_cost": 1.0,
+   "value": 5.6453,
+   "likely_losses": 4,
+   "top_species": [
+    "SP07",
+    "SP09",
+    "SP03"
+   ],
+   "weighted_uncertainty": 2.5793,
+   "expected_weighted_losses": 6.1319,
+   "uncertain_cells": 4,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-040",
+   "region": "CENTRAL",
+   "audit_cost": 1.0,
+   "value": 5.6341,
+   "likely_losses": 5,
+   "top_species": [
+    "SP09",
+    "SP05",
+    "SP08"
+   ],
+   "weighted_uncertainty": 1.6183,
+   "expected_weighted_losses": 8.0316,
+   "uncertain_cells": 2,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-001",
+   "region": "CENTRAL",
+   "audit_cost": 2.0,
+   "value": 5.1582,
+   "likely_losses": 3,
+   "top_species": [
+    "SP07",
+    "SP01",
+    "SP03"
+   ],
+   "weighted_uncertainty": 2.3198,
+   "expected_weighted_losses": 5.6768,
+   "uncertain_cells": 3,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-088",
+   "region": "SOUTH",
+   "audit_cost": 1.0,
+   "value": 5.1154,
+   "likely_losses": 3,
+   "top_species": [
+    "SP01",
+    "SP03",
+    "SP08"
+   ],
+   "weighted_uncertainty": 1.7163,
+   "expected_weighted_losses": 6.7981,
+   "uncertain_cells": 3,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-009",
+   "region": "SOUTH",
+   "audit_cost": 1.0,
+   "value": 4.9016,
+   "likely_losses": 3,
+   "top_species": [
+    "SP09",
+    "SP07",
+    "SP03"
+   ],
+   "weighted_uncertainty": 1.5523,
+   "expected_weighted_losses": 6.6985,
+   "uncertain_cells": 2,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-099",
+   "region": "SOUTH",
+   "audit_cost": 1.0,
+   "value": 4.4538,
+   "likely_losses": 2,
+   "top_species": [
+    "SP07",
+    "SP04",
+    "SP06"
+   ],
+   "weighted_uncertainty": 1.7887,
+   "expected_weighted_losses": 5.3303,
+   "uncertain_cells": 2,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-074",
+   "region": "CENTRAL",
+   "audit_cost": 1.0,
+   "value": 4.3305,
+   "likely_losses": 3,
+   "top_species": [
+    "SP01",
+    "SP05",
+    "SP06"
+   ],
+   "weighted_uncertainty": 1.3583,
+   "expected_weighted_losses": 5.9444,
+   "uncertain_cells": 1,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-096",
+   "region": "SOUTH",
+   "audit_cost": 1.0,
+   "value": 3.5863,
+   "likely_losses": 2,
+   "top_species": [
+    "SP07",
+    "SP03"
+   ],
+   "weighted_uncertainty": 0.4119,
+   "expected_weighted_losses": 6.349,
+   "uncertain_cells": 0,
+   "selected": true
+  },
+  {
+   "site_id": "SITE-004",
+   "region": "NORTH",
+   "audit_cost": 1.0,
+   "value": 3.4661,
+   "likely_losses": 1,
+   "top_species": [
+    "SP01",
+    "SP10"
+   ],
+   "weighted_uncertainty": 1.7341,
+   "expected_weighted_losses": 3.4639,
+   "uncertain_cells": 2,
+   "selected": true
+  }
+ ],
+ "value": 80.64030840165049,
+ "expected_losses_checked": 103.8997907256187
+}

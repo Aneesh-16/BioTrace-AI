@@ -1,0 +1,57 @@
+{
+  "total": 1,
+  "limit": 50,
+  "offset": 0,
+  "items": [
+    {
+      "unit_id": "d3b05bcea2274fee9039ae3b5752291d",
+      "observation_id": "28d5ece37ced4f0fb9a218a8eb423ae5",
+      "modality": "audio",
+      "decision": "POTENTIALLY_UNKNOWN",
+      "closest_species_name": "Synthetica delta",
+      "cluster_id": null,
+      "created_at": "2026-12-19T13:36:01.410040Z",
+      "reviewed": false,
+      "priority": {
+        "score": 60.64,
+        "band": "High",
+        "components": {
+          "novelty": {
+            "value": 0.9939,
+            "weight": 0.35,
+            "effective_weight": 0.3889,
+            "points": 38.65
+          },
+          "recurrence": {
+            "value": 0.0,
+            "weight": 0.25,
+            "effective_weight": 0.2778,
+            "points": 0.0
+          },
+          "quality": {
+            "value": 0.9358,
+            "weight": 0.2,
+            "effective_weight": 0.2222,
+            "points": 20.79
+          },
+          "multimodal": {
+            "value": null,
+            "weight": 0.1,
+            "effective_weight": 0.0,
+            "points": 0.0
+          },
+          "ecological": {
+            "value": 0.1071,
+            "weight": 0.1,
+            "effective_weight": 0.1111,
+            "points": 1.19
+          }
+        },
+        "missing_components": [
+          "multimodal"
+        ],
+        "note": "Scientific investigation priority, not the probability that a new species was found."
+      }
+    }
+  ]
+}

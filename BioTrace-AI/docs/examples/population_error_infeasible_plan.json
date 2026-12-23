@@ -1,0 +1,7 @@
+{
+ "error": {
+  "code": "INFEASIBLE_PLAN",
+  "message": "no feasible verification plan: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None). Raise the budget or lower the per-region minimum.",
+  "details": null
+ }
+}

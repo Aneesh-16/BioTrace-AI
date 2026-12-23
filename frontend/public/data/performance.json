@@ -1,0 +1,2258 @@
+{
+ "model_version": "4703a5783842",
+ "encoders": {
+  "audio_encoder": "beats+perch_v2_onnx",
+  "image_encoder": "bioclip2",
+  "detector": "megadetector"
+ },
+ "seconds": 4163.0,
+ "hardware": "Tesla T4",
+ "audio": {
+  "encoder": "beats-iter3plus+perch-v2-onnx",
+  "head": "mlp_balanced",
+  "known": {
+   "n": 67,
+   "classes": 12,
+   "acc": 0.94,
+   "f1": 0.946,
+   "acc_ci": [
+    0.866,
+    0.985
+   ],
+   "f1_ci": [
+    0.884,
+    0.991
+   ]
+  },
+  "accepted": {
+   "share": 0.925,
+   "acc": 0.968
+  },
+  "ece": 0.026,
+  "per_species": [
+   {
+    "id": "gbif:2473696",
+    "name": "Galloperdix spadicea",
+    "common": "Red spurfowl",
+    "test": 2,
+    "train": 4,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2482499",
+    "name": "Corvus splendens",
+    "common": "House crow",
+    "test": 5,
+    "train": 25,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2493028",
+    "name": "Orthotomus sutorius",
+    "common": "Common tailorbird",
+    "test": 6,
+    "train": 29,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:5227765",
+    "name": "Gallus sonneratii",
+    "common": "Grey junglefowl",
+    "test": 8,
+    "train": 25,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:5232005",
+    "name": "Centropus sinensis",
+    "common": "Greater coucal",
+    "test": 3,
+    "train": 15,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:8157718",
+    "name": "Psilopogon malabaricus",
+    "common": "Malabar barbet",
+    "test": 2,
+    "train": 3,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:7796884",
+    "name": "Psilopogon viridis",
+    "common": "White-cheeked barbet",
+    "test": 11,
+    "train": 29,
+    "f1": 0.952,
+    "precision": 1.0,
+    "recall": 0.909
+   },
+   {
+    "id": "gbif:2489005",
+    "name": "Acridotheres tristis",
+    "common": "Common myna",
+    "test": 7,
+    "train": 26,
+    "f1": 0.933,
+    "precision": 0.875,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2486151",
+    "name": "Pycnonotus jocosus",
+    "common": "Red-whiskered bulbul",
+    "test": 6,
+    "train": 30,
+    "f1": 0.923,
+    "precision": 0.857,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:5228328",
+    "name": "Halcyon smyrnensis",
+    "common": "White-throated kingfisher",
+    "test": 6,
+    "train": 35,
+    "f1": 0.909,
+    "precision": 1.0,
+    "recall": 0.833
+   },
+   {
+    "id": "gbif:5789039",
+    "name": "Myophonus horsfieldii",
+    "common": "Malabar whistling thrush",
+    "test": 7,
+    "train": 26,
+    "f1": 0.833,
+    "precision": 1.0,
+    "recall": 0.714
+   },
+   {
+    "id": "gbif:2493969",
+    "name": "Dicrurus paradiseus",
+    "common": "Greater racket-tailed drongo",
+    "test": 4,
+    "train": 22,
+    "f1": 0.8,
+    "precision": 0.667,
+    "recall": 1.0
+   }
+  ],
+  "open_set_test": {
+   "confidence_only": {
+    "auroc": 0.857,
+    "ci": [
+     0.78,
+     0.928
+    ]
+   },
+   "prototype_distance": {
+    "auroc": 0.917,
+    "ci": [
+     0.843,
+     0.969
+    ]
+   },
+   "knn_distance": {
+    "auroc": 0.903,
+    "ci": [
+     0.83,
+     0.962
+    ]
+   },
+   "mahalanobis": {
+    "auroc": 0.901,
+    "ci": [
+     0.834,
+     0.956
+    ]
+   },
+   "energy": {
+    "auroc": 0.892,
+    "ci": [
+     0.827,
+     0.954
+    ]
+   },
+   "hybrid": {
+    "auroc": 0.917,
+    "ci": [
+     0.843,
+     0.969
+    ]
+   }
+  },
+  "open_set_chosen": "prototype",
+  "unknown_false_accept": 0.241,
+  "unknown_flagged": 0.621,
+  "known_rejected": 0.075,
+  "conf_only_false_accept": 0.655,
+  "withheld": [
+   {
+    "id": "gbif:5232051",
+    "name": "Harpactes fasciatus",
+    "common": "Malabar trogon"
+   },
+   {
+    "id": "gbif:6092114",
+    "name": "Gracula indica",
+    "common": "Southern hill myna"
+   },
+   {
+    "id": "gbif:7261386",
+    "name": "Rusa unicolor",
+    "common": "Sambar"
+   }
+  ],
+  "decisions": {
+   "animal, species not labelled": {
+    "POTENTIALLY_UNKNOWN": 79,
+    "KNOWN_SPECIES": 9,
+    "AMBIGUOUS": 6
+   },
+   "known species": {
+    "KNOWN_SPECIES": 62,
+    "POTENTIALLY_UNKNOWN": 5
+   },
+   "noise": {
+    "ENVIRONMENTAL_NOISE": 131,
+    "AMBIGUOUS": 9,
+    "POTENTIALLY_UNKNOWN": 1
+   },
+   "withheld species": {
+    "POTENTIALLY_UNKNOWN": 18,
+    "KNOWN_SPECIES": 7,
+    "AMBIGUOUS": 4
+   }
+  },
+  "clustering": {
+   "withheld_species": {
+    "species": 6.0,
+    "n": 110.0,
+    "clusters": 6.0,
+    "coverage": 0.655,
+    "outlier_rate": 0.345,
+    "ari_all": 0.274,
+    "nmi_all": 0.527,
+    "ari_clustered": 0.648,
+    "nmi_clustered": 0.813,
+    "median_independent_events_per_cluster": 8.0
+   },
+   "all_evaluation_species": {
+    "species": 18.0,
+    "n": 177.0,
+    "clusters": 12.0,
+    "coverage": 0.65,
+    "outlier_rate": 0.35,
+    "ari_all": 0.246,
+    "nmi_all": 0.604,
+    "ari_clustered": 0.663,
+    "nmi_clustered": 0.821,
+    "median_independent_events_per_cluster": 6.5
+   }
+  },
+  "stress": {
+   "clean": {
+    "n": 60.0,
+    "accuracy": 0.95,
+    "known_species_rate": 0.917,
+    "potentially_unknown_rate": 0.083,
+    "environmental_noise_rate": 0.0,
+    "ambiguous_rate": 0.0
+   },
+   "environmental_noise_10db": {
+    "n": 60.0,
+    "accuracy": 0.9,
+    "known_species_rate": 0.85,
+    "potentially_unknown_rate": 0.133,
+    "environmental_noise_rate": 0.0,
+    "ambiguous_rate": 0.017
+   },
+   "environmental_noise_0db": {
+    "n": 60.0,
+    "accuracy": 0.9,
+    "known_species_rate": 0.783,
+    "potentially_unknown_rate": 0.15,
+    "environmental_noise_rate": 0.017,
+    "ambiguous_rate": 0.05
+   },
+   "overlapping_calls": {
+    "mixtures": 59.0,
+    "species_recall": 0.839,
+    "both_species_found": 0.678
+   }
+  },
+  "latency": {
+   "median": 2.008,
+   "p95": 6.431
+  },
+  "ecology": {
+   "validation": {
+    "files_with_ecological_evidence": 63,
+    "f1_macro_without": 0.9100777000777001,
+    "f1_macro_with": 0.9100777000777001
+   },
+   "test": {
+    "files_with_ecological_evidence": 67,
+    "f1_macro_without": 0.945934620934621,
+    "f1_macro_with": 0.945934620934621
+   },
+   "adjustment_enabled": false
+  },
+  "noise": {
+   "detect": {
+    "precision": 1.0,
+    "recall": 0.929,
+    "f1": 0.963,
+    "n": 331.0,
+    "positives": 141.0
+   },
+   "presence": {
+    "precision": 0.989,
+    "recall": 0.989,
+    "f1": 0.989,
+    "n": 331.0,
+    "positives": 190.0
+   },
+   "false_bio": 0.014,
+   "noise_class": {
+    "n": 141.0,
+    "classes": 18.0,
+    "accuracy": 0.922,
+    "precision_macro": 0.924,
+    "recall_macro": 0.924,
+    "f1_macro": 0.92
+   }
+  }
+ },
+ "image": {
+  "encoder": "bioclip2",
+  "head": "logistic_regression",
+  "known": {
+   "n": 344,
+   "classes": 24,
+   "acc": 0.977,
+   "f1": 0.977,
+   "acc_ci": [
+    0.959,
+    0.991
+   ],
+   "f1_ci": [
+    0.957,
+    0.99
+   ]
+  },
+  "accepted": {
+   "share": 0.934,
+   "acc": 1.0
+  },
+  "ece": 0.009,
+  "per_species": [
+   {
+    "id": "gbif:2434317",
+    "name": "Cuon alpinus",
+    "common": "Dhole",
+    "test": 14,
+    "train": 60,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2437246",
+    "name": "Funambulus palmarum",
+    "common": "Indian palm squirrel",
+    "test": 15,
+    "train": 60,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2437565",
+    "name": "Ratufa indica",
+    "common": "Indian giant squirrel",
+    "test": 15,
+    "train": 60,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2441025",
+    "name": "Bos frontalis",
+    "common": "Gaur",
+    "test": 15,
+    "train": 59,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2476012",
+    "name": "Buceros bicornis",
+    "common": "Great hornbill",
+    "test": 15,
+    "train": 60,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2482499",
+    "name": "Corvus splendens",
+    "common": "House crow",
+    "test": 14,
+    "train": 61,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2486151",
+    "name": "Pycnonotus jocosus",
+    "common": "Red-whiskered bulbul",
+    "test": 13,
+    "train": 57,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2492680",
+    "name": "Copsychus saularis",
+    "common": "Oriental magpie-robin",
+    "test": 15,
+    "train": 60,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2493028",
+    "name": "Orthotomus sutorius",
+    "common": "Common tailorbird",
+    "test": 16,
+    "train": 64,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2493969",
+    "name": "Dicrurus paradiseus",
+    "common": "Greater racket-tailed drongo",
+    "test": 15,
+    "train": 59,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:5228328",
+    "name": "Halcyon smyrnensis",
+    "common": "White-throated kingfisher",
+    "test": 15,
+    "train": 58,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:7705930",
+    "name": "Sus scrofa",
+    "common": "Wild boar",
+    "test": 15,
+    "train": 59,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:7796884",
+    "name": "Psilopogon viridis",
+    "common": "White-cheeked barbet",
+    "test": 12,
+    "train": 62,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:8157718",
+    "name": "Psilopogon malabaricus",
+    "common": "Malabar barbet",
+    "test": 14,
+    "train": 60,
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:5789039",
+    "name": "Myophonus horsfieldii",
+    "common": "Malabar whistling thrush",
+    "test": 15,
+    "train": 60,
+    "f1": 0.968,
+    "precision": 0.938,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2436612",
+    "name": "Macaca radiata",
+    "common": "Bonnet macaque",
+    "test": 15,
+    "train": 60,
+    "f1": 0.966,
+    "precision": 1.0,
+    "recall": 0.933
+   },
+   {
+    "id": "gbif:2473696",
+    "name": "Galloperdix spadicea",
+    "common": "Red spurfowl",
+    "test": 14,
+    "train": 60,
+    "f1": 0.966,
+    "precision": 0.933,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:5232005",
+    "name": "Centropus sinensis",
+    "common": "Greater coucal",
+    "test": 15,
+    "train": 58,
+    "f1": 0.966,
+    "precision": 1.0,
+    "recall": 0.933
+   },
+   {
+    "id": "gbif:2440934",
+    "name": "Axis axis",
+    "common": "Chital",
+    "test": 14,
+    "train": 56,
+    "f1": 0.963,
+    "precision": 1.0,
+    "recall": 0.929
+   },
+   {
+    "id": "gbif:5227765",
+    "name": "Gallus sonneratii",
+    "common": "Grey junglefowl",
+    "test": 11,
+    "train": 60,
+    "f1": 0.952,
+    "precision": 1.0,
+    "recall": 0.909
+   },
+   {
+    "id": "gbif:2489005",
+    "name": "Acridotheres tristis",
+    "common": "Common myna",
+    "test": 13,
+    "train": 63,
+    "f1": 0.929,
+    "precision": 0.867,
+    "recall": 1.0
+   },
+   {
+    "id": "gbif:2489006",
+    "name": "Acridotheres fuscus",
+    "common": "Jungle myna",
+    "test": 15,
+    "train": 60,
+    "f1": 0.929,
+    "precision": 1.0,
+    "recall": 0.867
+   },
+   {
+    "id": "gbif:5219461",
+    "name": "Elephas maximus",
+    "common": "Asian elephant",
+    "test": 15,
+    "train": 60,
+    "f1": 0.929,
+    "precision": 1.0,
+    "recall": 0.867
+   },
+   {
+    "id": "gbif:5219436",
+    "name": "Panthera pardus",
+    "common": "Leopard",
+    "test": 14,
+    "train": 60,
+    "f1": 0.875,
+    "precision": 0.778,
+    "recall": 1.0
+   }
+  ],
+  "open_set_test": {
+   "confidence_only": {
+    "auroc": 0.944,
+    "ci": [
+     0.927,
+     0.96
+    ]
+   },
+   "prototype_distance": {
+    "auroc": 0.949,
+    "ci": [
+     0.932,
+     0.968
+    ]
+   },
+   "knn_distance": {
+    "auroc": 0.976,
+    "ci": [
+     0.965,
+     0.985
+    ]
+   },
+   "mahalanobis": {
+    "auroc": 0.922,
+    "ci": [
+     0.9,
+     0.943
+    ]
+   },
+   "energy": {
+    "auroc": 0.947,
+    "ci": [
+     0.931,
+     0.964
+    ]
+   },
+   "hybrid": {
+    "auroc": 0.968,
+    "ci": [
+     0.957,
+     0.981
+    ]
+   }
+  },
+  "open_set_chosen": "default hybrid",
+  "unknown_false_accept": 0.244,
+  "unknown_flagged": 0.595,
+  "known_rejected": 0.029,
+  "conf_only_false_accept": 0.993,
+  "withheld": [
+   {
+    "id": "gbif:5232051",
+    "name": "Harpactes fasciatus",
+    "common": "Malabar trogon"
+   },
+   {
+    "id": "gbif:6092114",
+    "name": "Gracula indica",
+    "common": "Southern hill myna"
+   },
+   {
+    "id": "gbif:7261386",
+    "name": "Rusa unicolor",
+    "common": "Sambar"
+   }
+  ],
+  "decisions": {
+   "known species": {
+    "KNOWN_SPECIES": 325,
+    "AMBIGUOUS": 13,
+    "POTENTIALLY_UNKNOWN": 10
+   },
+   "withheld species": {
+    "POTENTIALLY_UNKNOWN": 178,
+    "KNOWN_SPECIES": 73,
+    "AMBIGUOUS": 48
+   }
+  },
+  "clustering": {
+   "withheld_species": {
+    "species": 6.0,
+    "n": 594.0,
+    "clusters": 8.0,
+    "coverage": 0.931,
+    "outlier_rate": 0.069,
+    "ari_all": 0.86,
+    "nmi_all": 0.894,
+    "ari_clustered": 0.933,
+    "nmi_clustered": 0.955,
+    "median_independent_events_per_cluster": 79.0
+   },
+   "all_evaluation_species": {
+    "species": 30.0,
+    "n": 938.0,
+    "clusters": 32.0,
+    "coverage": 0.941,
+    "outlier_rate": 0.059,
+    "ari_all": 0.846,
+    "nmi_all": 0.909,
+    "ari_clustered": 0.922,
+    "nmi_clustered": 0.962,
+    "median_independent_events_per_cluster": 14.0
+   }
+  },
+  "stress": {
+   "clean": {
+    "n": 60.0,
+    "accuracy": 0.967,
+    "known_species_rate": 0.933,
+    "potentially_unknown_rate": 0.05,
+    "environmental_noise_rate": 0.0,
+    "ambiguous_rate": 0.017
+   },
+   "blur_radius_1pct": {
+    "n": 60.0,
+    "accuracy": 0.878,
+    "known_species_rate": 0.583,
+    "potentially_unknown_rate": 0.217,
+    "environmental_noise_rate": 0.0,
+    "ambiguous_rate": 0.2
+   },
+   "blur_radius_3pct": {
+    "n": 60.0,
+    "accuracy": 0.8,
+    "known_species_rate": 0.0,
+    "potentially_unknown_rate": 0.05,
+    "environmental_noise_rate": 0.0,
+    "ambiguous_rate": 0.95
+   }
+  },
+  "latency": {
+   "median": 0.396,
+   "p95": 0.488
+  },
+  "ecology": {
+   "validation": {
+    "files_with_ecological_evidence": 351,
+    "f1_macro_without": 0.9800348603801717,
+    "f1_macro_with": 0.9800348603801717
+   },
+   "test": {
+    "files_with_ecological_evidence": 344,
+    "f1_macro_without": 0.9766813275283335,
+    "f1_macro_with": 0.9796537169949758
+   },
+   "adjustment_enabled": false
+  }
+ },
+ "ecology_model": {
+  "trained": true,
+  "samples": 1691,
+  "random_cv_accuracy": 0.162,
+  "new_place_cv_accuracy": 0.134,
+  "chance": 0.042,
+  "places": 526,
+  "shortcut_gap": 0.028,
+  "interpretation": "A large gap means the model memorises places instead of learning ecology."
+ },
+ "fusion": {
+  "evaluated": false,
+  "paired_events": 0,
+  "note": "Fusion weights are a heuristic (quality x development reliability) and are not validated on paired data.",
+  "reason": "only 0 verified audio-image events in the evaluation data; none were constructed artificially"
+ },
+ "heads": [
+  {
+   "modality": "audio",
+   "features": "beats-iter3plus+perch-v2-onnx",
+   "model": "logistic_regression",
+   "val_f1": 0.871,
+   "selected": false
+  },
+  {
+   "modality": "audio",
+   "features": "beats-iter3plus+perch-v2-onnx",
+   "model": "knn",
+   "val_f1": 0.815,
+   "selected": false
+  },
+  {
+   "modality": "audio",
+   "features": "beats-iter3plus+perch-v2-onnx",
+   "model": "extra_trees",
+   "val_f1": 0.834,
+   "selected": false
+  },
+  {
+   "modality": "audio",
+   "features": "beats-iter3plus+perch-v2-onnx",
+   "model": "linear",
+   "val_f1": 0.82,
+   "selected": false
+  },
+  {
+   "modality": "audio",
+   "features": "beats-iter3plus+perch-v2-onnx",
+   "model": "mlp",
+   "val_f1": 0.846,
+   "selected": false
+  },
+  {
+   "modality": "audio",
+   "features": "beats-iter3plus+perch-v2-onnx",
+   "model": "mlp_balanced",
+   "val_f1": 0.91,
+   "selected": true
+  },
+  {
+   "modality": "audio",
+   "features": "handcrafted",
+   "model": "logistic_regression",
+   "val_f1": 0.677,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "logistic_regression",
+   "val_f1": 0.98,
+   "selected": true
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "knn",
+   "val_f1": 0.978,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "extra_trees",
+   "val_f1": 0.977,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "linear",
+   "val_f1": 0.983,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "mlp",
+   "val_f1": 0.98,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "mlp_balanced",
+   "val_f1": 0.983,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "bioclip2",
+   "model": "zero_shot",
+   "val_f1": 0.972,
+   "selected": false
+  },
+  {
+   "modality": "image",
+   "features": "handcrafted",
+   "model": "logistic_regression",
+   "val_f1": 0.364,
+   "selected": false
+  }
+ ],
+ "data_sources": [
+  "esc-50 (audio): 1192 files",
+  "inaturalist (image): 2985 files",
+  "xeno-canto (audio): 547 files"
+ ],
+ "splits": "train 2421, test 650, excluded 641, validation 559, calibration 386, unknown_dev 380, unknown_test 328",
+ "limitations": [
+  "Withheld species were excluded from project training, but pretrained encoders may have seen them.",
+  "Wildlife and noise recordings come from different collections, so presence detection can partly learn recording style.",
+  "Xeno-canto lists only some background species. Unlisted species are weak negatives.",
+  "Few withheld species means unknown-detection estimates vary strongly with the species chosen.",
+  "Occurrence records reflect observer effort. A missing record is not evidence of absence.",
+  "Scores are calibrated for data resembling the calibration split, and will drift at new sites."
+ ],
+ "pop": {
+  "data": {
+   "sites": 120,
+   "cal_sites": 60,
+   "blind_sites": 60,
+   "species": 10,
+   "waves": [
+    "W0",
+    "W1",
+    "W2",
+    "W3"
+   ],
+   "surveys": 5760,
+   "detector_rows": 57600,
+   "regions": [
+    "CENTRAL",
+    "NORTH",
+    "SOUTH"
+   ]
+  },
+  "waves": [
+   "W0",
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "regions": [
+   {
+    "region": "CENTRAL",
+    "verdict": "genuine decline, understated by raw detections",
+    "raw_change": -0.06,
+    "corrected_change": -0.1422,
+    "corrected_change_ci90": [
+     -0.18,
+     -0.1
+    ],
+    "p_decline": 1.0,
+    "expected_losses": 57.05,
+    "bias": 0.0822,
+    "raw_W0": 0.7,
+    "raw_W1": 0.72,
+    "raw_W2": 0.725,
+    "raw_W3": 0.64,
+    "corrected_W0": 0.6048,
+    "corrected_W1": 0.5976,
+    "corrected_W2": 0.5023,
+    "corrected_W3": 0.4626,
+    "corrected_W0_ci90": [
+     0.58,
+     0.63
+    ],
+    "corrected_W1_ci90": [
+     0.57,
+     0.62
+    ],
+    "corrected_W2_ci90": [
+     0.475,
+     0.53
+    ],
+    "corrected_W3_ci90": [
+     0.43,
+     0.5
+    ]
+   },
+   {
+    "region": "NORTH",
+    "verdict": "genuine decline",
+    "raw_change": -0.165,
+    "corrected_change": -0.106,
+    "corrected_change_ci90": [
+     -0.15,
+     -0.06
+    ],
+    "p_decline": 0.9998,
+    "expected_losses": 45.4,
+    "bias": -0.059,
+    "raw_W0": 0.695,
+    "raw_W1": 0.68,
+    "raw_W2": 0.59,
+    "raw_W3": 0.53,
+    "corrected_W0": 0.5472,
+    "corrected_W1": 0.5287,
+    "corrected_W2": 0.4819,
+    "corrected_W3": 0.4413,
+    "corrected_W0_ci90": [
+     0.52,
+     0.575
+    ],
+    "corrected_W1_ci90": [
+     0.505,
+     0.555
+    ],
+    "corrected_W2_ci90": [
+     0.45,
+     0.515
+    ],
+    "corrected_W3_ci90": [
+     0.4,
+     0.48
+    ]
+   },
+   {
+    "region": "SOUTH",
+    "verdict": "misleading increase",
+    "raw_change": 0.115,
+    "corrected_change": -0.0451,
+    "corrected_change_ci90": [
+     -0.08,
+     -0.01
+    ],
+    "p_decline": 0.9738,
+    "expected_losses": 41.01,
+    "bias": 0.1601,
+    "raw_W0": 0.665,
+    "raw_W1": 0.63,
+    "raw_W2": 0.885,
+    "raw_W3": 0.78,
+    "corrected_W0": 0.5494,
+    "corrected_W1": 0.5313,
+    "corrected_W2": 0.5345,
+    "corrected_W3": 0.5043,
+    "corrected_W0_ci90": [
+     0.53,
+     0.57
+    ],
+    "corrected_W1_ci90": [
+     0.505,
+     0.56
+    ],
+    "corrected_W2_ci90": [
+     0.505,
+     0.565
+    ],
+    "corrected_W3_ci90": [
+     0.47,
+     0.535
+    ]
+   },
+   {
+    "region": "ALL",
+    "verdict": "genuine decline",
+    "raw_change": -0.0367,
+    "corrected_change": -0.0978,
+    "corrected_change_ci90": [
+     -0.1233,
+     -0.0733
+    ],
+    "p_decline": 1.0,
+    "expected_losses": 143.46,
+    "bias": 0.0611,
+    "raw_W0": 0.6867,
+    "raw_W1": 0.6767,
+    "raw_W2": 0.7333,
+    "raw_W3": 0.65,
+    "corrected_W0": 0.5672,
+    "corrected_W1": 0.5526,
+    "corrected_W2": 0.5063,
+    "corrected_W3": 0.4694,
+    "corrected_W0_ci90": [
+     0.5517,
+     0.5817
+    ],
+    "corrected_W1_ci90": [
+     0.535,
+     0.5683
+    ],
+    "corrected_W2_ci90": [
+     0.4883,
+     0.5233
+    ],
+    "corrected_W3_ci90": [
+     0.4467,
+     0.4917
+    ]
+   }
+  ],
+  "species": [
+   {
+    "region": "CENTRAL",
+    "species_id": "SP01",
+    "guild": "canopy_bird",
+    "conservation_weight": 3,
+    "raw_change": -0.3,
+    "corrected_change": -0.4942,
+    "corrected_change_ci90": [
+     -0.65,
+     -0.35
+    ],
+    "p_decline": 1.0,
+    "verdict": "genuine decline, understated by raw detections"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP02",
+    "guild": "ground_mammal",
+    "conservation_weight": 1,
+    "raw_change": 0.0,
+    "corrected_change": -0.0903,
+    "corrected_change_ci90": [
+     -0.2,
+     0.05
+    ],
+    "p_decline": 0.8113,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP03",
+    "guild": "amphibian",
+    "conservation_weight": 2,
+    "raw_change": -0.4,
+    "corrected_change": -0.3668,
+    "corrected_change_ci90": [
+     -0.5,
+     -0.2
+    ],
+    "p_decline": 1.0,
+    "verdict": "genuine decline"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP04",
+    "guild": "nocturnal_mammal",
+    "conservation_weight": 4,
+    "raw_change": 0.15,
+    "corrected_change": 0.1373,
+    "corrected_change_ci90": [
+     0.0,
+     0.3
+    ],
+    "p_decline": 0.0352,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP05",
+    "guild": "understory_bird",
+    "conservation_weight": 2,
+    "raw_change": 0.05,
+    "corrected_change": -0.132,
+    "corrected_change_ci90": [
+     -0.2,
+     -0.05
+    ],
+    "p_decline": 0.9647,
+    "verdict": "genuine decline hidden in raw detections"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP06",
+    "guild": "canopy_bird",
+    "conservation_weight": 1,
+    "raw_change": 0.05,
+    "corrected_change": -0.0932,
+    "corrected_change_ci90": [
+     -0.15,
+     0.0
+    ],
+    "p_decline": 0.9433,
+    "verdict": "genuine decline hidden in raw detections"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP07",
+    "guild": "ground_mammal",
+    "conservation_weight": 4,
+    "raw_change": -0.1,
+    "corrected_change": -0.324,
+    "corrected_change_ci90": [
+     -0.45,
+     -0.15
+    ],
+    "p_decline": 0.9992,
+    "verdict": "genuine decline, understated by raw detections"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP08",
+    "guild": "amphibian",
+    "conservation_weight": 2,
+    "raw_change": 0.0,
+    "corrected_change": -0.0374,
+    "corrected_change_ci90": [
+     -0.15,
+     0.05
+    ],
+    "p_decline": 0.5703,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP09",
+    "guild": "nocturnal_mammal",
+    "conservation_weight": 3,
+    "raw_change": 0.0,
+    "corrected_change": -0.0608,
+    "corrected_change_ci90": [
+     -0.2,
+     0.05
+    ],
+    "p_decline": 0.6903,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "CENTRAL",
+    "species_id": "SP10",
+    "guild": "understory_bird",
+    "conservation_weight": 1,
+    "raw_change": -0.05,
+    "corrected_change": 0.0397,
+    "corrected_change_ci90": [
+     -0.1,
+     0.15
+    ],
+    "p_decline": 0.1787,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP01",
+    "guild": "canopy_bird",
+    "conservation_weight": 3,
+    "raw_change": -0.35,
+    "corrected_change": -0.3492,
+    "corrected_change_ci90": [
+     -0.5,
+     -0.2
+    ],
+    "p_decline": 1.0,
+    "verdict": "genuine decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP02",
+    "guild": "ground_mammal",
+    "conservation_weight": 1,
+    "raw_change": -0.2,
+    "corrected_change": -0.0327,
+    "corrected_change_ci90": [
+     -0.2,
+     0.1
+    ],
+    "p_decline": 0.5373,
+    "verdict": "misleading decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP03",
+    "guild": "amphibian",
+    "conservation_weight": 2,
+    "raw_change": -0.3,
+    "corrected_change": -0.3597,
+    "corrected_change_ci90": [
+     -0.5,
+     -0.2
+    ],
+    "p_decline": 1.0,
+    "verdict": "genuine decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP04",
+    "guild": "nocturnal_mammal",
+    "conservation_weight": 4,
+    "raw_change": 0.1,
+    "corrected_change": 0.1277,
+    "corrected_change_ci90": [
+     -0.05,
+     0.3
+    ],
+    "p_decline": 0.0752,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP05",
+    "guild": "understory_bird",
+    "conservation_weight": 2,
+    "raw_change": -0.3,
+    "corrected_change": -0.2228,
+    "corrected_change_ci90": [
+     -0.3,
+     -0.1
+    ],
+    "p_decline": 0.9988,
+    "verdict": "genuine decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP06",
+    "guild": "canopy_bird",
+    "conservation_weight": 1,
+    "raw_change": 0.1,
+    "corrected_change": -0.0054,
+    "corrected_change_ci90": [
+     -0.15,
+     0.15
+    ],
+    "p_decline": 0.39,
+    "verdict": "misleading increase"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP07",
+    "guild": "ground_mammal",
+    "conservation_weight": 4,
+    "raw_change": -0.25,
+    "corrected_change": -0.106,
+    "corrected_change_ci90": [
+     -0.25,
+     0.05
+    ],
+    "p_decline": 0.8253,
+    "verdict": "misleading decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP08",
+    "guild": "amphibian",
+    "conservation_weight": 2,
+    "raw_change": -0.15,
+    "corrected_change": -0.0012,
+    "corrected_change_ci90": [
+     -0.15,
+     0.1
+    ],
+    "p_decline": 0.3553,
+    "verdict": "misleading decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP09",
+    "guild": "nocturnal_mammal",
+    "conservation_weight": 3,
+    "raw_change": -0.25,
+    "corrected_change": -0.1205,
+    "corrected_change_ci90": [
+     -0.25,
+     0.0
+    ],
+    "p_decline": 0.8675,
+    "verdict": "misleading decline"
+   },
+   {
+    "region": "NORTH",
+    "species_id": "SP10",
+    "guild": "understory_bird",
+    "conservation_weight": 1,
+    "raw_change": -0.05,
+    "corrected_change": 0.0099,
+    "corrected_change_ci90": [
+     -0.1,
+     0.1
+    ],
+    "p_decline": 0.307,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP01",
+    "guild": "canopy_bird",
+    "conservation_weight": 3,
+    "raw_change": 0.05,
+    "corrected_change": -0.2325,
+    "corrected_change_ci90": [
+     -0.35,
+     -0.1
+    ],
+    "p_decline": 0.9985,
+    "verdict": "genuine decline hidden in raw detections"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP02",
+    "guild": "ground_mammal",
+    "conservation_weight": 1,
+    "raw_change": -0.05,
+    "corrected_change": -0.011,
+    "corrected_change_ci90": [
+     -0.1,
+     0.1
+    ],
+    "p_decline": 0.386,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP03",
+    "guild": "amphibian",
+    "conservation_weight": 2,
+    "raw_change": -0.2,
+    "corrected_change": -0.3777,
+    "corrected_change_ci90": [
+     -0.5,
+     -0.25
+    ],
+    "p_decline": 1.0,
+    "verdict": "genuine decline, understated by raw detections"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP04",
+    "guild": "nocturnal_mammal",
+    "conservation_weight": 4,
+    "raw_change": 0.35,
+    "corrected_change": 0.1778,
+    "corrected_change_ci90": [
+     0.05,
+     0.35
+    ],
+    "p_decline": 0.0147,
+    "verdict": "genuine increase, exaggerated by raw detections"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP05",
+    "guild": "understory_bird",
+    "conservation_weight": 2,
+    "raw_change": 0.2,
+    "corrected_change": -0.0741,
+    "corrected_change_ci90": [
+     -0.15,
+     0.0
+    ],
+    "p_decline": 0.8542,
+    "verdict": "misleading increase"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP06",
+    "guild": "canopy_bird",
+    "conservation_weight": 1,
+    "raw_change": 0.1,
+    "corrected_change": 0.0738,
+    "corrected_change_ci90": [
+     -0.05,
+     0.2
+    ],
+    "p_decline": 0.0735,
+    "verdict": "no clear change"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP07",
+    "guild": "ground_mammal",
+    "conservation_weight": 4,
+    "raw_change": 0.25,
+    "corrected_change": -0.0512,
+    "corrected_change_ci90": [
+     -0.15,
+     0.05
+    ],
+    "p_decline": 0.6737,
+    "verdict": "misleading increase"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP08",
+    "guild": "amphibian",
+    "conservation_weight": 2,
+    "raw_change": 0.05,
+    "corrected_change": -0.1155,
+    "corrected_change_ci90": [
+     -0.2,
+     0.0
+    ],
+    "p_decline": 0.9417,
+    "verdict": "genuine decline hidden in raw detections"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP09",
+    "guild": "nocturnal_mammal",
+    "conservation_weight": 3,
+    "raw_change": 0.35,
+    "corrected_change": 0.0701,
+    "corrected_change_ci90": [
+     -0.05,
+     0.2
+    ],
+    "p_decline": 0.1315,
+    "verdict": "misleading increase"
+   },
+   {
+    "region": "SOUTH",
+    "species_id": "SP10",
+    "guild": "understory_bird",
+    "conservation_weight": 1,
+    "raw_change": 0.05,
+    "corrected_change": 0.0892,
+    "corrected_change_ci90": [
+     0.05,
+     0.1
+    ],
+    "p_decline": 0.0013,
+    "verdict": "genuine increase"
+   }
+  ],
+  "priorities": [
+   {
+    "region": "CENTRAL",
+    "expected_weighted_losses": 142.84765283049097,
+    "weighted_uncertainty": 32.82332947383331,
+    "likely_losses": 57,
+    "uncertain_cells": 38,
+    "priority_rank": 1
+   },
+   {
+    "region": "NORTH",
+    "expected_weighted_losses": 110.75089306694312,
+    "weighted_uncertainty": 35.47349306461244,
+    "likely_losses": 40,
+    "uncertain_cells": 36,
+    "priority_rank": 2
+   },
+   {
+    "region": "SOUTH",
+    "expected_weighted_losses": 104.64767948306395,
+    "weighted_uncertainty": 23.948159091235752,
+    "likely_losses": 41,
+    "uncertain_cells": 28,
+    "priority_rank": 3
+   }
+  ],
+  "plan": {
+   "budget": 30,
+   "min_sites_per_region": 2,
+   "cost": 30.0,
+   "value": 103.76648280507008,
+   "value_share": 0.3823827670865911,
+   "greedy_value_share": 0.38220063749566585,
+   "sites_per_region": {
+    "CENTRAL": 7,
+    "NORTH": 6,
+    "SOUTH": 5
+   },
+   "expected_losses_checked": 137.57471259256724,
+   "objective": "conservation-weighted loss uncertainty + loss_weight x expected weighted losses",
+   "sites": [
+    {
+     "site_id": "SITE-100",
+     "region": "CENTRAL",
+     "audit_cost": 4.0,
+     "likely_losses": 5,
+     "uncertain_cells": 5,
+     "top_species": [
+      "SP07",
+      "SP09",
+      "SP01"
+     ],
+     "value": 9.1019
+    },
+    {
+     "site_id": "SITE-015",
+     "region": "NORTH",
+     "audit_cost": 2.0,
+     "likely_losses": 4,
+     "uncertain_cells": 3,
+     "top_species": [
+      "SP04",
+      "SP05",
+      "SP03"
+     ],
+     "value": 7.5268
+    },
+    {
+     "site_id": "SITE-113",
+     "region": "CENTRAL",
+     "audit_cost": 3.0,
+     "likely_losses": 3,
+     "uncertain_cells": 3,
+     "top_species": [
+      "SP07",
+      "SP01",
+      "SP05"
+     ],
+     "value": 7.1916
+    },
+    {
+     "site_id": "SITE-073",
+     "region": "CENTRAL",
+     "audit_cost": 3.0,
+     "likely_losses": 4,
+     "uncertain_cells": 0,
+     "top_species": [
+      "SP04",
+      "SP09",
+      "SP01"
+     ],
+     "value": 6.8327
+    },
+    {
+     "site_id": "SITE-031",
+     "region": "SOUTH",
+     "audit_cost": 2.0,
+     "likely_losses": 5,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP07",
+      "SP05",
+      "SP08"
+     ],
+     "value": 6.5605
+    },
+    {
+     "site_id": "SITE-062",
+     "region": "NORTH",
+     "audit_cost": 1.0,
+     "likely_losses": 3,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP07",
+      "SP05",
+      "SP03"
+     ],
+     "value": 6.5254
+    },
+    {
+     "site_id": "SITE-047",
+     "region": "NORTH",
+     "audit_cost": 2.0,
+     "likely_losses": 3,
+     "uncertain_cells": 3,
+     "top_species": [
+      "SP07",
+      "SP01",
+      "SP03"
+     ],
+     "value": 6.0354
+    },
+    {
+     "site_id": "SITE-114",
+     "region": "NORTH",
+     "audit_cost": 1.0,
+     "likely_losses": 3,
+     "uncertain_cells": 4,
+     "top_species": [
+      "SP01",
+      "SP05",
+      "SP03"
+     ],
+     "value": 5.8537
+    },
+    {
+     "site_id": "SITE-039",
+     "region": "NORTH",
+     "audit_cost": 2.0,
+     "likely_losses": 2,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP01",
+      "SP03",
+      "SP08"
+     ],
+     "value": 5.8472
+    },
+    {
+     "site_id": "SITE-041",
+     "region": "CENTRAL",
+     "audit_cost": 1.0,
+     "likely_losses": 4,
+     "uncertain_cells": 4,
+     "top_species": [
+      "SP07",
+      "SP09",
+      "SP03"
+     ],
+     "value": 5.6453
+    },
+    {
+     "site_id": "SITE-040",
+     "region": "CENTRAL",
+     "audit_cost": 1.0,
+     "likely_losses": 5,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP09",
+      "SP05",
+      "SP08"
+     ],
+     "value": 5.6341
+    },
+    {
+     "site_id": "SITE-001",
+     "region": "CENTRAL",
+     "audit_cost": 2.0,
+     "likely_losses": 3,
+     "uncertain_cells": 3,
+     "top_species": [
+      "SP07",
+      "SP01",
+      "SP03"
+     ],
+     "value": 5.1582
+    },
+    {
+     "site_id": "SITE-088",
+     "region": "SOUTH",
+     "audit_cost": 1.0,
+     "likely_losses": 3,
+     "uncertain_cells": 3,
+     "top_species": [
+      "SP01",
+      "SP03",
+      "SP08"
+     ],
+     "value": 5.1154
+    },
+    {
+     "site_id": "SITE-009",
+     "region": "SOUTH",
+     "audit_cost": 1.0,
+     "likely_losses": 3,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP09",
+      "SP07",
+      "SP03"
+     ],
+     "value": 4.9016
+    },
+    {
+     "site_id": "SITE-099",
+     "region": "SOUTH",
+     "audit_cost": 1.0,
+     "likely_losses": 2,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP07",
+      "SP04",
+      "SP06"
+     ],
+     "value": 4.4538
+    },
+    {
+     "site_id": "SITE-074",
+     "region": "CENTRAL",
+     "audit_cost": 1.0,
+     "likely_losses": 3,
+     "uncertain_cells": 1,
+     "top_species": [
+      "SP01",
+      "SP05",
+      "SP06"
+     ],
+     "value": 4.3305
+    },
+    {
+     "site_id": "SITE-096",
+     "region": "SOUTH",
+     "audit_cost": 1.0,
+     "likely_losses": 2,
+     "uncertain_cells": 0,
+     "top_species": [
+      "SP07",
+      "SP03"
+     ],
+     "value": 3.5863
+    },
+    {
+     "site_id": "SITE-004",
+     "region": "NORTH",
+     "audit_cost": 1.0,
+     "likely_losses": 1,
+     "uncertain_cells": 2,
+     "top_species": [
+      "SP01",
+      "SP10"
+     ],
+     "value": 3.4661
+    }
+   ]
+  },
+  "robust": {
+   "settings": [
+    "bootstrap seed 7",
+    "bootstrap seed 99",
+    "regularisation C=0.1",
+    "regularisation C=2",
+    "flag only (no scores)",
+    "smaller decline size (0.030)",
+    "larger decline size (0.080)",
+    "smaller misleading bias (0.048)",
+    "larger misleading bias (0.120)"
+   ],
+   "regions": [
+    {
+     "region": "CENTRAL",
+     "verdict": "genuine decline, understated by raw detections",
+     "agreement": 1.0,
+     "corrected_change_range": [
+      -0.1458,
+      -0.1238
+     ],
+     "disagreements": []
+    },
+    {
+     "region": "NORTH",
+     "verdict": "genuine decline",
+     "agreement": 1.0,
+     "corrected_change_range": [
+      -0.107,
+      -0.1018
+     ],
+     "disagreements": []
+    },
+    {
+     "region": "SOUTH",
+     "verdict": "misleading increase",
+     "agreement": 0.778,
+     "corrected_change_range": [
+      -0.0466,
+      -0.0413
+     ],
+     "disagreements": [
+      {
+       "setting": "smaller decline size (0.030)",
+       "verdict": "misleading increase; the corrected trend is a genuine decline"
+      },
+      {
+       "setting": "larger misleading bias (0.120)",
+       "verdict": "no clear change"
+      }
+     ]
+    },
+    {
+     "region": "ALL",
+     "verdict": "genuine decline",
+     "agreement": 1.0,
+     "corrected_change_range": [
+      -0.0994,
+      -0.0897
+     ],
+     "disagreements": []
+    }
+   ],
+   "stable_share": 0.905
+  },
+  "validation": {
+   "full model": {
+    "mean_auc": 0.9763471750903742,
+    "mean_brier": 0.05641369345204229,
+    "loss_precision": 0.8073394495412844,
+    "loss_recall": 0.7213114754098361,
+    "regional_change_error": 0.009107960492740708,
+    "species_change_error": 0.043941203141247935
+   },
+   "raw detections": {
+    "mean_auc": null,
+    "mean_brier": 0.25708333333333333,
+    "loss_precision": 0.358974358974359,
+    "loss_recall": 0.45901639344262296,
+    "regional_change_error": 0.06500000000000006,
+    "species_change_error": 0.145
+   },
+   "flag only (no scores)": {
+    "mean_auc": 0.9750265368777167,
+    "mean_brier": 0.058613758430733895,
+    "loss_precision": 0.822429906542056,
+    "loss_recall": 0.7213114754098361,
+    "regional_change_error": 0.007449570501033102,
+    "species_change_error": 0.045188282456456466
+   },
+   "no firmware correction": {
+    "mean_auc": 0.9732245125143584,
+    "mean_brier": 0.0617147339874269,
+    "loss_precision": 0.8191489361702128,
+    "loss_recall": 0.6311475409836066,
+    "regional_change_error": 0.047260112780742825,
+    "species_change_error": 0.0707599966636428
+   },
+   "no effort correction": {
+    "mean_auc": 0.9743576451815985,
+    "mean_brier": 0.059440718687029104,
+    "loss_precision": 0.7768595041322314,
+    "loss_recall": 0.7704918032786885,
+    "regional_change_error": 0.03887795506558354,
+    "species_change_error": 0.06215080638774184
+   },
+   "static (no wave-to-wave model)": {
+    "mean_auc": 0.9529731569762308,
+    "mean_brier": 0.08087111727362463,
+    "loss_precision": 0.6319018404907976,
+    "loss_recall": 0.8442622950819673,
+    "regional_change_error": 0.019881129812517512,
+    "species_change_error": 0.06461800631576525
+   }
+  },
+  "cal_check": [
+   {
+    "region": "CENTRAL",
+    "true_W0": 0.51,
+    "p_W0": 0.5177,
+    "naive_W0": 0.715,
+    "true_W1": 0.515,
+    "p_W1": 0.5132,
+    "naive_W1": 0.655,
+    "true_W2": 0.44,
+    "p_W2": 0.4518,
+    "naive_W2": 0.675,
+    "true_W3": 0.415,
+    "p_W3": 0.4161,
+    "naive_W3": 0.635
+   },
+   {
+    "region": "NORTH",
+    "true_W0": 0.5,
+    "p_W0": 0.4892,
+    "naive_W0": 0.64,
+    "true_W1": 0.505,
+    "p_W1": 0.4945,
+    "naive_W1": 0.665,
+    "true_W2": 0.48,
+    "p_W2": 0.4574,
+    "naive_W2": 0.575,
+    "true_W3": 0.455,
+    "p_W3": 0.4362,
+    "naive_W3": 0.575
+   },
+   {
+    "region": "SOUTH",
+    "true_W0": 0.54,
+    "p_W0": 0.527,
+    "naive_W0": 0.665,
+    "true_W1": 0.555,
+    "p_W1": 0.5389,
+    "naive_W1": 0.735,
+    "true_W2": 0.525,
+    "p_W2": 0.5344,
+    "naive_W2": 0.835,
+    "true_W3": 0.525,
+    "p_W3": 0.5248,
+    "naive_W3": 0.81
+   }
+  ],
+  "diag": [
+   {
+    "region": "CENTRAL",
+    "wave": "W0",
+    "p_detect_if_present": 0.2839,
+    "p_false_alarm_if_absent": 0.0383,
+    "effort": 0.7474,
+    "share_firmware": {
+     "F1": 1.0
+    }
+   },
+   {
+    "region": "CENTRAL",
+    "wave": "W1",
+    "p_detect_if_present": 0.2419,
+    "p_false_alarm_if_absent": 0.0389,
+    "effort": 0.7368,
+    "share_firmware": {
+     "F1": 1.0
+    }
+   },
+   {
+    "region": "CENTRAL",
+    "wave": "W2",
+    "p_detect_if_present": 0.2354,
+    "p_false_alarm_if_absent": 0.0562,
+    "effort": 0.5842,
+    "share_firmware": {
+     "F1": 0.68,
+     "F2": 0.32
+    }
+   },
+   {
+    "region": "CENTRAL",
+    "wave": "W3",
+    "p_detect_if_present": 0.206,
+    "p_false_alarm_if_absent": 0.0566,
+    "effort": 0.5844,
+    "share_firmware": {
+     "F1": 0.663,
+     "F2": 0.337
+    }
+   },
+   {
+    "region": "NORTH",
+    "wave": "W0",
+    "p_detect_if_present": 0.2798,
+    "p_false_alarm_if_absent": 0.038,
+    "effort": 0.7392,
+    "share_firmware": {
+     "F1": 1.0
+    }
+   },
+   {
+    "region": "NORTH",
+    "wave": "W1",
+    "p_detect_if_present": 0.2495,
+    "p_false_alarm_if_absent": 0.0395,
+    "effort": 0.753,
+    "share_firmware": {
+     "F1": 1.0
+    }
+   },
+   {
+    "region": "NORTH",
+    "wave": "W2",
+    "p_detect_if_present": 0.1745,
+    "p_false_alarm_if_absent": 0.0524,
+    "effort": 0.4011,
+    "share_firmware": {
+     "F1": 0.638,
+     "F2": 0.362
+    }
+   },
+   {
+    "region": "NORTH",
+    "wave": "W3",
+    "p_detect_if_present": 0.1549,
+    "p_false_alarm_if_absent": 0.0507,
+    "effort": 0.4091,
+    "share_firmware": {
+     "F1": 0.657,
+     "F2": 0.343
+    }
+   },
+   {
+    "region": "SOUTH",
+    "wave": "W0",
+    "p_detect_if_present": 0.2875,
+    "p_false_alarm_if_absent": 0.0387,
+    "effort": 0.7551,
+    "share_firmware": {
+     "F1": 1.0
+    }
+   },
+   {
+    "region": "SOUTH",
+    "wave": "W1",
+    "p_detect_if_present": 0.2444,
+    "p_false_alarm_if_absent": 0.0405,
+    "effort": 0.7532,
+    "share_firmware": {
+     "F1": 1.0
+    }
+   },
+   {
+    "region": "SOUTH",
+    "wave": "W2",
+    "p_detect_if_present": 0.3517,
+    "p_false_alarm_if_absent": 0.0908,
+    "effort": 0.7085,
+    "share_firmware": {
+     "F2": 1.0
+    }
+   },
+   {
+    "region": "SOUTH",
+    "wave": "W3",
+    "p_detect_if_present": 0.3114,
+    "p_false_alarm_if_absent": 0.092,
+    "effort": 0.708,
+    "share_firmware": {
+     "F2": 1.0
+    }
+   }
+  ],
+  "cleaning": [
+   {
+    "table": "surveys",
+    "issue": "survey_id: stray spaces or letter case",
+    "rows": 103,
+    "action": "normalised"
+   },
+   {
+    "table": "surveys",
+    "issue": "site_id: stray spaces or letter case",
+    "rows": 100,
+    "action": "normalised"
+   },
+   {
+    "table": "surveys",
+    "issue": "wave: stray spaces or letter case",
+    "rows": 88,
+    "action": "normalised"
+   },
+   {
+    "table": "surveys",
+    "issue": "firmware: stray spaces or letter case",
+    "rows": 113,
+    "action": "normalised"
+   },
+   {
+    "table": "surveys",
+    "issue": "modality: stray spaces or letter case",
+    "rows": 89,
+    "action": "normalised"
+   },
+   {
+    "table": "surveys",
+    "issue": "time_of_day: stray spaces or letter case",
+    "rows": 55,
+    "action": "normalised"
+   },
+   {
+    "table": "surveys",
+    "issue": "exact duplicate row",
+    "rows": 104,
+    "action": "removed"
+   },
+   {
+    "table": "surveys",
+    "issue": "active_minutes negative or above scheduled",
+    "rows": 34,
+    "action": "set to missing, then imputed from the same site, wave and modality"
+   },
+   {
+    "table": "surveys",
+    "issue": "active_minutes missing",
+    "rows": 57,
+    "action": "imputed from the same site, wave and modality"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "survey_id: stray spaces or letter case",
+    "rows": 667,
+    "action": "normalised"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "species_id: stray spaces or letter case",
+    "rows": 728,
+    "action": "normalised"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "reported_detection written as true/false",
+    "rows": 213,
+    "action": "converted to 1/0"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "reported_detection missing or unreadable",
+    "rows": 4799,
+    "action": "score used if present"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "model_score written as a percentage",
+    "rows": 263,
+    "action": "divided by 100"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "model_score outside 0-1",
+    "rows": 200,
+    "action": "set to missing"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "model_score missing",
+    "rows": 5184,
+    "action": "flag used if present"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "event_count negative (sentinel -1)",
+    "rows": 138,
+    "action": "set to missing"
+   },
+   {
+    "table": "detector_outputs",
+    "issue": "exact duplicate row",
+    "rows": 1037,
+    "action": "removed"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "site_id: stray spaces or letter case",
+    "rows": 16,
+    "action": "normalised"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "wave: stray spaces or letter case",
+    "rows": 9,
+    "action": "normalised"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "duplicate site and wave",
+    "rows": 12,
+    "action": "first kept"
+   },
+   {
+    "table": "surveys",
+    "issue": "noise_index outside 0-1 (sentinels -0.25 / 1.27)",
+    "rows": 37,
+    "action": "set to missing"
+   },
+   {
+    "table": "surveys",
+    "issue": "noise_index missing",
+    "rows": 129,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   },
+   {
+    "table": "surveys",
+    "issue": "obstruction_index outside 0-1 (sentinels -0.25 / 1.27)",
+    "rows": 39,
+    "action": "set to missing"
+   },
+   {
+    "table": "surveys",
+    "issue": "obstruction_index missing",
+    "rows": 153,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   },
+   {
+    "table": "surveys",
+    "issue": "rain_index outside 0-1 (sentinels -0.25 / 1.27)",
+    "rows": 34,
+    "action": "set to missing"
+   },
+   {
+    "table": "surveys",
+    "issue": "rain_index missing",
+    "rows": 139,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "canopy_fraction outside 0-1 (sentinels -0.25 / 1.27)",
+    "rows": 4,
+    "action": "set to missing"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "canopy_fraction missing",
+    "rows": 6,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "fragmentation missing",
+    "rows": 14,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "disturbance_index outside 0-1 (sentinels -0.25 / 1.27)",
+    "rows": 5,
+    "action": "set to missing"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "disturbance_index missing",
+    "rows": 10,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "water_availability outside 0-1 (sentinels -0.25 / 1.27)",
+    "rows": 6,
+    "action": "set to missing"
+   },
+   {
+    "table": "habitat_by_wave",
+    "issue": "water_availability missing",
+    "rows": 14,
+    "action": "imputed (survey: median and a missing flag; habitat: site interpolation)"
+   }
+  ]
+ }
+}

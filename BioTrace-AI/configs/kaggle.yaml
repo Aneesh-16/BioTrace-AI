@@ -1,0 +1,10 @@
+extends: base.yaml
+paths:
+  datasets: /kaggle/working/datasets
+  manifest: /kaggle/working/datasets/manifests/validated_manifest.parquet
+  occurrences: /kaggle/working/datasets/manifests/gbif_occurrences.parquet
+  weights: /kaggle/working/pretrained_weights
+  embeddings: /kaggle/working/embeddings
+  checkpoints: /kaggle/working/checkpoints
+  outputs: /kaggle/working/outputs
+runtime: {initial_batch_size: 64, num_workers: 4}

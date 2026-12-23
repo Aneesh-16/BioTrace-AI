@@ -1,0 +1,4 @@
+extends: base.yaml
+# No pretrained weights: handcrafted acoustic/visual features, full-frame image analysis.
+audio: {encoder: handcrafted}
+image: {encoder: handcrafted, detector: full_frame, tta_flip: false}

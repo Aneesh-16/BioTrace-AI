@@ -1,0 +1,5 @@
+# Optional Google Perch encoder. TensorFlow can conflict with the core pins: use a separate virtual environment.
+-r requirements.txt
+tensorflow>=2.16
+perch-hoplite
+kagglehub

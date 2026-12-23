@@ -1,0 +1,28 @@
+# Ghost Population mission: sampling-bias-corrected occupancy. Runs fully offline.
+data_dir: datasets/ghost_population          # folder with the mission CSV files (reference_occupancy.csv marks CAL sites)
+output_dir: outputs/population
+seed: 42
+
+model:
+  use_score: true          # model_score categories; false = reported_detection flag only
+  use_firmware: true       # firmware changes false-alarm and detection rates
+  use_effort: true         # active/scheduled minutes
+  dynamic: true            # 4-wave hidden Markov model (persistence / colonisation)
+  regularisation_c: 0.5
+
+uncertainty:
+  bootstrap: 40            # refits on CAL sites resampled with replacement (parameter uncertainty)
+  draws_per_fit: 100       # posterior state draws per refit
+  cv_folds: 5
+  robustness: true       # recompute verdicts under other seeds, settings and thresholds
+
+verdicts:                  # how species-region trends are labelled
+  decline_probability: 0.9
+  decline_size: 0.05       # corrected occupancy change W0 -> W3 that counts as real
+  misleading_bias: 0.08    # raw change minus corrected change that counts as misleading
+
+verification:
+  budget: 30
+  min_sites_per_region: 2
+  candidate_split: BLIND   # CAL sites already have ground truth
+  loss_weight: 0.5         # value = conservation-weighted loss uncertainty + loss_weight x expected weighted losses

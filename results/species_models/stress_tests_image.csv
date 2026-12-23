@@ -1,0 +1,4 @@
+condition,n,accuracy,known_species_rate,potentially_unknown_rate,environmental_noise_rate,ambiguous_rate
+clean,60.0,0.967,0.933,0.05,0.0,0.017
+blur_radius_1pct,60.0,0.878,0.583,0.217,0.0,0.2
+blur_radius_3pct,60.0,0.8,0.0,0.05,0.0,0.95

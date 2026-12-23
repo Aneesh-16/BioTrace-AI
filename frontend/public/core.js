@@ -1,0 +1,10 @@
+export const DECISIONS={KNOWN_SPECIES:['Known species','green'],POTENTIALLY_UNKNOWN:['Candidate for review','amber'],ENVIRONMENTAL_NOISE:['Environmental noise','blue'],AMBIGUOUS:['Ambiguous','gray']};
+export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const pct=(v,d=1)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'Not assessed':(Number(v)*100).toFixed(d)+'%';
+export const num=(v,d=2)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('en-IN',{maximumFractionDigits:d});
+export const change=v=>v==null?'—':(v>0?'+':'')+(v*100).toFixed(2)+' pp';
+export const apiBase=v=>{let u=new URL(v);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw Error('Enter a valid HTTP(S) backend URL.');return u.href.replace(/\/$/,'')};
+export function buildObservation(files,metadata,association='unverified',eventId=''){const f=new FormData();if(files.audio)f.append('audio',files.audio);for(const image of files.images||[])f.append('images',image);f.append('metadata',JSON.stringify(metadata));f.append('association',association);if(eventId)f.append('event_id',eventId);return f}
+export function mediaUrl(base,path){if(!path)return '';const u=new URL(path,base+'/');if(!['http:','https:'].includes(u.protocol))return '';return u.href}
+export function aggregateSpecies(perf){const m=new Map;for(const modality of ['audio','image'])for(const s of perf[modality].per_species){if(!m.has(s.id))m.set(s.id,{species_id:s.id,scientific_name:s.name,common:s.common,modalities:[],scores:{}});const a=m.get(s.id);a.modalities.push(modality);a.scores[modality]=s}return [...m.values()].sort((a,b)=>a.scientific_name.localeCompare(b.scientific_name))}
+export function sampleResult(row){return {decision:row.expected_decision,confidence:Number(row.expected_confidence),novelty:Number(row.expected_novelty),species_name:row.expected_species||null,closest_species_name:row.expected_closest_species||null}}

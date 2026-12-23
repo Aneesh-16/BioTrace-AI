@@ -1,0 +1,2 @@
+# MegaDetector animal localisation
+megadetector>=10.0.29
